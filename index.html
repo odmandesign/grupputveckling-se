@@ -542,7 +542,7 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
 <header class="nav"><div class="in"><a class="logo" href="#top">grupputveckling.se</a><nav class="lk" aria-label="Huvudmeny"><a href="#metod">Metoden</a><a href="#upplagg">Workshops</a><a href="#fragor">Frågor</a><a href="tel:0729112331">0729-112 331</a></nav><a class="btn sm" href="#kontakt">Boka samtal</a><button class="burger" type="button" aria-expanded="false" aria-controls="mm" aria-label="Meny"><i></i></button></div><nav class="mm" id="mm" aria-label="Mobilmeny"><a href="#metod">Metoden</a><a href="#upplagg">Workshops</a><a href="#test">Testa er grupp</a><a href="#fragor">Frågor</a><div class="mc"><span class="mk"><span class="mi mct">Kontakta oss</span></span><a href="tel:0729112331">0729-112 331</a><a href="mailto:hej@grupputveckling.se">hej@grupputveckling.se</a></div><a class="btn" href="#kontakt">Boka ett gratis samtal</a></nav><div class="mmb" aria-hidden="true"></div></header>
 
 <main id="top">
-<section class="band hero"><span class="bgm flower p-bl" aria-hidden="true"></span><img class="bg" src="img/g/hero-par.jpg" width="960" height="1200" alt=""><div class="in g">
+<section class="band hero"><span class="bgm flower p-bl" aria-hidden="true"></span><img class="bg" src="img/g/hero-par.jpg" alt=""><div class="in g">
   <div class="c-a">
     
     <h1 class="rv">En trygg grupp är en effektiv grupp.</h1>
@@ -551,8 +551,8 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
     <ul class="micro rv" style="--i:3"><li>Skräddarsytt för er grupp</li><li>Effekten mäts efter 4 månader</li><li>Gratis första samtal, inga förpliktelser</li></ul>
   </div>
   <div class="c-b col rv" style="--i:2">
-    <figure class="ph m"><img src="img/g/hero-par.jpg" width="960" height="1200" alt="En glad arbetsgrupp i gula kläder tränger ihop sig framför kameran"><p class="stk" data-stk>Trötta på Escape&nbsp;Room<br>och Femkamp?</p></figure>
-    <figure class="ph s"><img src="img/g/ai-hero-liten.jpg" width="1024" height="1024" alt="Två kollegor i gula tröjor skrattar tillsammans"></figure>
+    <figure class="ph m"><img src="img/g/hero-par.jpg" alt="En glad arbetsgrupp i gula kläder tränger ihop sig framför kameran"><p class="stk" data-stk>Trötta på Escape&nbsp;Room<br>och Femkamp?</p></figure>
+    <figure class="ph s"><img src="img/g/ai-hero-liten.jpg" alt="Två kollegor i gula tröjor skrattar tillsammans"></figure>
       </div>
 </div></section>
 
@@ -567,7 +567,7 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
     <p class="lead rv">Då hänger det sällan på kompetensen. Det hänger på <b>hur trygga ni är med varandra</b>, och det går att träna.</p>
     <a class="btn rv" href="#test">Testa er grupp</a>
   </div>
-  <figure class="c-b ph rv" style="--i:2"><img decoding="async" src="img/g/ai-kanner.jpg" width="1024" height="1024" alt="Ett möte där alla ser uttråkade ut"></figure>
+  <figure class="c-b ph rv" style="--i:2"><img decoding="async" src="img/g/ai-kanner.jpg" alt="Ett möte där alla ser uttråkade ut"></figure>
 </div></section>
 
 <section class="band" id="metod"><span class="bgm eye p-bl" aria-hidden="true"></span><div class="in g">
@@ -612,7 +612,7 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
     <p class="rv" style="--i:2">En föreläsning om trygghet ändrar sällan hur folk beter sig på måndag. <b>Improvisation tränar själva beteendena</b>: att lyssna, ta initiativ, bygga vidare på andras idéer och hantera misstag utan prestige. Det är samma beteenden som <b>skiljer högpresterande team från resten</b>.</p>
     <p class="rv" style="--i:3">Övningarna görs i par och smågrupper och <b>kopplas hela tiden till er vardag</b>. <b>Ingen scen, ingen publik, ingen behöver vara rolig.</b></p>
   </div>
-  <figure class="c-b ph rv" style="--i:2"><img decoding="async" src="img/g/ai-varfor.jpg" width="819" height="1024" alt="Kollegor i gula tröjor hejar på en skrattande kollega" style="aspect-ratio:4/5"></figure>
+  <figure class="c-b ph rv" style="--i:2"><img decoding="async" src="img/g/ai-varfor.jpg" alt="Kollegor i gula tröjor hejar på en skrattande kollega" style="aspect-ratio:4/5"></figure>
 </div></section>
 
 <section class="band"><div class="in">
@@ -687,12 +687,12 @@ const t=D.tape.map(x=>`<span>${x}</span><b>✦</b>`).join('');$('[data-tape]').i
 const lu='<ul>'+D.logos.map(l=>`<li><img decoding="async" src="logos/${l[0]}.svg" alt="${l[1]}"></li>`).join('')+'</ul>';
 $('[data-logos]').innerHTML=lu;
 $('[data-pains]').innerHTML=D.pains.map((p,i)=>`<li class="card rv" style="--i:${i}">${p}</li>`).join('');
-$('[data-prom]').innerHTML=D.prom.map((p,i)=>`<article class="card rv" style="--i:${i}"><figure class="ph"><img src="img/g/${p[0]}.jpg" width="1024" height="768" alt=""></figure><div class="tx"><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');
+$('[data-prom]').innerHTML=D.prom.map((p,i)=>`<article class="card rv" style="--i:${i}"><figure class="ph"><img src="img/g/${p[0]}.jpg" alt=""></figure><div class="tx"><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');
 $('[data-qs]').innerHTML=`<figure class="card rv qstat" style="--i:0"><b class="ef-n">19/20</b><span class="ef-l">deltagare skulle <b>rekommendera workshopen</b> till andra</span><div class="ef-seg" style="--n:20;--g:4px" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></div></figure>`+D.qs.map((q,i)=>`<figure class="card rv" style="--i:${i+1}">”${q[0]}”<figcaption>${q[1]}</figcaption></figure>`).join('');
 $('[data-steps]').innerHTML=D.steps.map((s,i)=>`<li class="card rv" style="--i:${i}"><b class="no">${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></li>`).join('');
 $('[data-offer]').innerHTML=D.offer.map((o,i)=>`<article class="card rv" style="--i:${i}"><h3>${o[0]}</h3><p>${o[1]}</p><ul>${o[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn sm" href="#kontakt">Boka gratis samtal</a></article>`).join('');
 $('[data-quiz]').innerHTML=`<h2>Hur trygg är er grupp?</h2><p>Fem påståenden byggda på Googles fem nycklar till fungerande team. Svaret kommer direkt.</p><ol>${D.quiz.map((q,i)=>`<li><p>${q}</p><div class="opt" role="group" aria-label="Fråga ${i+1}">${['Stämmer','Delvis','Stämmer inte'].map((o,j)=>`<button type="button" data-v="${2-j}" aria-pressed="false">${o}</button>`).join('')}</div></li>`).join('')}</ol><p class="res" aria-live="polite">Svara på alla fem för att se resultatet.</p><form class="mail" data-mail name="ovningar" method="POST"><label class="sr" for="qm">Din e-post</label><input id="qm" name="epost" type="email" placeholder="din@epost.se" autocomplete="email" required><button class="btn sm" type="submit">Hämta 3 övningar</button></form><p class="ok" aria-live="polite"></p>`;
-$('[data-team]').innerHTML=D.team.map((t,i)=>`<article class="card rv${t[0]==='+'?' more':''}" style="--i:${i}"><div class="ph">${t[3]?`<img src="img/team/${t[3]}.jpg" width="800" height="800" alt="${t[1]}" decoding="async">`:t[0]+(t[0]==='+'?'':'<small>foto kommer</small>')}</div><div class="tx"><h3>${t[1]}</h3><p>${t[2]}</p></div></article>`).join('');
+$('[data-team]').innerHTML=D.team.map((t,i)=>`<article class="card rv${t[0]==='+'?' more':''}" style="--i:${i}"><div class="ph">${t[3]?`<img src="img/team/${t[3]}.jpg" alt="${t[1]}" decoding="async">`:t[0]+(t[0]==='+'?'':'<small>foto kommer</small>')}</div><div class="tx"><h3>${t[1]}</h3><p>${t[2]}</p></div></article>`).join('');
 $('[data-faq]').innerHTML=D.faq.map((f,i)=>`<details class="rv" style="--i:${i}"><summary>${f[0]}<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>${f[1]}</p></div></details>`).join('');
 /* FAQ: mjuk höjdanimation åt båda håll */
 $$('.faq details').forEach(d=>{const sm=d.querySelector('summary'),a=d.querySelector('.ans');let an;const red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
