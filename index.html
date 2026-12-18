@@ -361,7 +361,7 @@ form.f{display:grid;gap:var(--s4)}
 @media(max-width:700px){.stick{display:flex;position:fixed;left:var(--s3);right:var(--s3);bottom:var(--s3);z-index:35;transition:transform .3s,opacity .3s}.stick.away{transform:translateY(140%);opacity:0;pointer-events:none}.nav .in>.btn{display:none}}
 
 /* Reveal: fade in + liten rörelse uppåt, stagger */
-.pre .rv{opacity:0;translate:0 12px;transition:opacity .3s ease,translate .3s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*50ms)}
+.pre .rv{opacity:0;translate:0 16px;transition:opacity .3s ease,translate .3s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*50ms)}
 .pre .rv.on{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pre .rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 
@@ -718,7 +718,7 @@ const f=n=>{const x=Math.max(0,Math.min(1,(n-t0)/1300)),k=1-Math.pow(1-x,3);b.te
 $$('.biz .nums>div').forEach(c=>{const b=c.querySelector('[data-n]');b.dataset.t=b.textContent;b.textContent=b.textContent.replace(/\d+/g,'0');io2.observe(c)})})();
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px 10% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -3% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 }
 </script>
