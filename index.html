@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <script>window.gtrack=function(n,p){var t=0,f=function(){if(window.umami&&umami.track){umami.track(n,p)}else if(t++<10){setTimeout(f,500)}};f()}</script>
 <link rel="preload" as="image" href="img/g/hero-par.jpg"><link rel="preload" as="image" href="img/g/ai-hero-liten.jpg">
-<style>html.pl::after{content:"";position:fixed;inset:0;background:#fff;z-index:2147483647;transition:opacity .3s ease;pointer-events:none}html.pl.rdy::after{opacity:0}html.pl img:not(.ld):not(.rv img){opacity:0}html.pl img{transition:opacity .3s ease}@media (prefers-reduced-motion:reduce){html.pl::after,html.pl img{transition:none}}</style>
+<style>html.pl::after{content:"";position:fixed;inset:0;background:#fff;z-index:2147483647;transition:opacity .3s ease;pointer-events:none}html.pl.rdy::after{opacity:0}html.pl img:not(.ld):not(.rv img){opacity:0}html.pl img{transition:opacity .3s ease}@media (prefers-reduced-motion:reduce){html.pl::after,html.pl img{transition:none}}
+/* bildkort: höjden reserveras av figuren, inte bilden (Safari-hopp) */
+.prom figure.ph{aspect-ratio:4/3;overflow:hidden;flex:none;border-radius:calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw)) 0 0}
+.prom figure.ph img{position:absolute;inset:0;width:100%;height:100%!important;aspect-ratio:auto!important}
+</style>
 <script>(function(){var d=document,h=d.documentElement;h.classList.add('pl');d.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);d.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);var done=0;function go(){if(done)return;done=1;window.__fixHash&&window.__fixHash();d.querySelectorAll('img').forEach(function(i){if(i.complete)i.classList.add('ld')});requestAnimationFrame(function(){h.classList.add('rdy')})}setTimeout(go,2500);d.addEventListener('DOMContentLoaded',function(){var w=[d.fonts?d.fonts.ready:0];d.querySelectorAll('.hero img').forEach(function(i){if(!i.complete)w.push(new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}))});Promise.all(w).then(go)})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Workshops i grupputveckling med improvisation som metod. Gruppen lär känna varandra på riktigt, löser problem snabbare och stannar kvar längre. Boka ett gratis samtal.">
@@ -687,7 +691,7 @@ const t=D.tape.map(x=>`<span>${x}</span><b>✦</b>`).join('');$('[data-tape]').i
 const lu='<ul>'+D.logos.map(l=>`<li><img decoding="async" src="logos/${l[0]}.svg" alt="${l[1]}"></li>`).join('')+'</ul>';
 $('[data-logos]').innerHTML=lu;
 $('[data-pains]').innerHTML=D.pains.map((p,i)=>`<li class="card rv" style="--i:${i}">${p}</li>`).join('');
-$('[data-prom]').innerHTML=D.prom.map((p,i)=>`<article class="card rv" style="--i:${i}"><figure class="ph"><img src="img/g/${p[0]}.jpg" alt=""></figure><div class="tx"><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');
+$('[data-prom]').innerHTML=D.prom.map((p,i)=>`<article class="card rv" style="--i:${i}"><figure class="ph"><img src="img/g/${p[0]}.jpg" alt="" loading="eager" fetchpriority="low" decoding="async"></figure><div class="tx"><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');
 $('[data-qs]').innerHTML=`<figure class="card rv qstat" style="--i:0"><b class="ef-n">19/20</b><span class="ef-l">deltagare skulle <b>rekommendera workshopen</b> till andra</span><div class="ef-seg" style="--n:20;--g:4px" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></div></figure>`+D.qs.map((q,i)=>`<figure class="card rv" style="--i:${i+1}">”${q[0]}”<figcaption>${q[1]}</figcaption></figure>`).join('');
 $('[data-steps]').innerHTML=D.steps.map((s,i)=>`<li class="card rv" style="--i:${i}"><b class="no">${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></li>`).join('');
 $('[data-offer]').innerHTML=D.offer.map((o,i)=>`<article class="card rv" style="--i:${i}"><h3>${o[0]}</h3><p>${o[1]}</p><ul>${o[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn sm" href="#kontakt">Boka gratis samtal</a></article>`).join('');
@@ -737,7 +741,7 @@ const f=n=>{const x=Math.max(0,Math.min(1,(n-t0)/1300)),k=1-Math.pow(1-x,3);b.te
 $$('.biz .nums>div').forEach(c=>{const b=c.querySelector('[data-n]');b.dataset.t=b.textContent;b.textContent=b.textContent.replace(/\d+/g,'0');io2.observe(c)})})();
 
 /* reveal */
-const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((x,y)=>x.boundingClientRect.top-y.boundingClientRect.top||x.boundingClientRect.left-y.boundingClientRect.left).forEach((e,i)=>{e.target.style.setProperty('--i',Math.min(i,4));e.target.classList.add('on');io.unobserve(e.target)})},{rootMargin:'0px 0px 0px 0px'});
+const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((x,y)=>x.boundingClientRect.top-y.boundingClientRect.top||x.boundingClientRect.left-y.boundingClientRect.left).forEach((e,i)=>{e.target.style.setProperty('--i',Math.min(i,4));io.unobserve(e.target);const im=e.target.querySelector('.prom img');const go=()=>e.target.classList.add('on');if(im&&im.decode){Promise.race([im.decode().catch(()=>0),new Promise(r=>setTimeout(r,600))]).then(go)}else go()})},{rootMargin:'0px 0px 0px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 }
 </script>
