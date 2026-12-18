@@ -2,6 +2,9 @@
 <html lang="sv" data-pal="gul2" data-stk="ladbil" data-font="affisch" data-q="kort" data-img="ram" data-hero="delad">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="img/g/hero-par.jpg"><link rel="preload" as="image" href="img/g/ai-hero-liten.jpg">
+<style>html.pl::after{content:"";position:fixed;inset:0;background:#fff;z-index:2147483647;transition:opacity .3s ease;pointer-events:none}html.pl.rdy::after{opacity:0}html.pl img:not(.ld){opacity:0}html.pl img{transition:opacity .3s ease}@media (prefers-reduced-motion:reduce){html.pl::after,html.pl img{transition:none}}</style>
+<script>(function(){var d=document,h=d.documentElement;h.classList.add('pl');d.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);d.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);var done=0;function go(){if(done)return;done=1;d.querySelectorAll('img').forEach(function(i){if(i.complete)i.classList.add('ld')});requestAnimationFrame(function(){h.classList.add('rdy')})}setTimeout(go,2500);d.addEventListener('DOMContentLoaded',function(){var w=[d.fonts?d.fonts.ready:0];d.querySelectorAll('.hero img').forEach(function(i){if(!i.complete)w.push(new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}))});Promise.all(w).then(go)})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Workshops i grupputveckling med improvisation som metod. Gruppen lär känna varandra på riktigt, löser problem snabbare och stannar kvar längre. Boka ett gratis samtal.">
 <link rel="canonical" href="https://grupputveckling.se/">
