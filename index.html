@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>window.gtrack=function(n,p){var t=0,f=function(){if(window.umami&&umami.track){umami.track(n,p)}else if(t++<10){setTimeout(f,500)}};f()}</script>
 <link rel="preload" as="image" href="img/g/hero-par.jpg"><link rel="preload" as="image" href="img/g/ai-hero-liten.jpg">
-<style>html.pl::after{content:"";position:fixed;inset:0;background:#fff;z-index:2147483647;transition:opacity .3s ease;pointer-events:none}html.pl.rdy::after{opacity:0}html.pl img:not(.ld){opacity:0}html.pl img{transition:opacity .3s ease}@media (prefers-reduced-motion:reduce){html.pl::after,html.pl img{transition:none}}</style>
+<style>html.pl::after{content:"";position:fixed;inset:0;background:#fff;z-index:2147483647;transition:opacity .3s ease;pointer-events:none}html.pl.rdy::after{opacity:0}html.pl img:not(.ld):not(.rv img){opacity:0}html.pl img{transition:opacity .3s ease}@media (prefers-reduced-motion:reduce){html.pl::after,html.pl img{transition:none}}</style>
 <script>(function(){var d=document,h=d.documentElement;h.classList.add('pl');d.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);d.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);var done=0;function go(){if(done)return;done=1;window.__fixHash&&window.__fixHash();d.querySelectorAll('img').forEach(function(i){if(i.complete)i.classList.add('ld')});requestAnimationFrame(function(){h.classList.add('rdy')})}setTimeout(go,2500);d.addEventListener('DOMContentLoaded',function(){var w=[d.fonts?d.fonts.ready:0];d.querySelectorAll('.hero img').forEach(function(i){if(!i.complete)w.push(new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}))});Promise.all(w).then(go)})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Workshops i grupputveckling med improvisation som metod. Gruppen lär känna varandra på riktigt, löser problem snabbare och stannar kvar längre. Boka ett gratis samtal.">
@@ -737,7 +737,7 @@ const f=n=>{const x=Math.max(0,Math.min(1,(n-t0)/1300)),k=1-Math.pow(1-x,3);b.te
 $$('.biz .nums>div').forEach(c=>{const b=c.querySelector('[data-n]');b.dataset.t=b.textContent;b.textContent=b.textContent.replace(/\d+/g,'0');io2.observe(c)})})();
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px 0px 0px'});
+const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((x,y)=>x.boundingClientRect.top-y.boundingClientRect.top||x.boundingClientRect.left-y.boundingClientRect.left).forEach((e,i)=>{e.target.style.setProperty('--i',Math.min(i,4));e.target.classList.add('on');io.unobserve(e.target)})},{rootMargin:'0px 0px 0px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 }
 </script>
