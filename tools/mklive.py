@@ -39,7 +39,7 @@ h=h.replace('<form class="mail" data-mail>','<form class="mail" data-mail name="
 h=h.replace('</body>','<form name="ovningar" data-netlify="true" hidden><input name="epost"></form>\n</body>',1)
 old="document.addEventListener('submit',e=>{e.preventDefault();const ok=e.target.matches('[data-mail]')?e.target.nextElementSibling:e.target.querySelector('.ok');ok.textContent='Tack! (Utkast, inget skickas än.)'});"
 assert old in h
-new="""document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=f.matches('[data-mail]')?f.nextElementSibling:f.querySelector('.ok'),b=f.querySelector('[type=submit]');b&&(b.disabled=true);fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;ok.textContent=f.matches('[data-mail]')?'Tack! Vi hör av oss.':'Tack! Vi hör av oss inom kort.';f.reset()}).catch(()=>{ok.textContent='Något gick fel. Ring oss på 0729-112 331.'}).finally(()=>{b&&(b.disabled=false)})});"""
+new="""document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=f.matches('[data-mail]')?f.nextElementSibling:f.querySelector('.ok'),b=f.querySelector('[type=submit]');b&&(b.disabled=true);fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;f.matches('[data-mail]')?ok.innerHTML='Tack! <a href="/tre-ovningar.pdf" download style="text-decoration:underline;font-weight:600">Ladda ner övningarna (PDF)</a>':ok.textContent='Tack! Vi hör av oss inom kort.';f.reset()}).catch(()=>{ok.textContent='Något gick fel. Ring oss på 0729-112 331.'}).finally(()=>{b&&(b.disabled=false)})});"""
 h=h.replace(old,new,1)
 open(O+'/index.html','w').write(h)
 # tillgångar som faktiskt används
@@ -51,6 +51,7 @@ for f in os.listdir(S+'/img/g'):
 # delningsbild
 im=Image.open(S+'/img/g/hero-par.jpg').convert('RGB');W,H=im.size;ch=int(W*630/1200);y=int(H*.13)
 im.crop((0,y,W,y+ch)).resize((1200,630),Image.LANCZOS).save(O+'/og.jpg',quality=85)
+shutil.copy('/home/claude/pdf/ovningar.pdf',O+'/tre-ovningar.pdf')
 open(O+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n')
 open(O+'/sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}</loc></url></urlset>\n')
 open(O+'/netlify.toml','w').write('[[headers]]\n  for = "/img/*"\n  [headers.values]\n    Cache-Control = "public, max-age=604800"\n')
