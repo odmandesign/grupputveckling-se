@@ -363,7 +363,7 @@ form.f{display:grid;gap:var(--s4)}
 
 /* Reveal: fade in + liten rörelse uppåt, stagger */
 .pre .rv{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
-.pre .rv.on{opacity:1;translate:0 0}
+.pre .rv.on{opacity:1;translate:0 0}:is(.card,figure,.ph).rv:not(.on){translate:0 10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pre .rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 
 /* Samma bakgrund i rad: övre får halv bottenpadding, undre halv topp-padding (totalt = en sektionspadding) */
@@ -522,16 +522,16 @@ html body .nav.scrolled{--navbg:rgba(255,255,255,.86)}
 html body .mm{transition:visibility 0s linear .18s!important}
 html body .mm.open{transition:visibility 0s!important}
 html body .mmb{transition:top 0s linear .18s,left 0s linear .18s,width 0s linear .18s,height 0s linear .18s,--rr 0s linear .18s!important}
-html body .mmb.open{transition:top .18s cubic-bezier(.25,.8,.25,1),left .18s cubic-bezier(.25,.8,.25,1),width .18s cubic-bezier(.25,.8,.25,1),height .18s cubic-bezier(.25,.8,.25,1),--rr .18s cubic-bezier(.25,.8,.25,1)!important}
+html body .mmb.open{transition:top .15s cubic-bezier(.25,.8,.25,1),left .15s cubic-bezier(.25,.8,.25,1),width .15s cubic-bezier(.25,.8,.25,1),height .15s cubic-bezier(.25,.8,.25,1),--rr .15s cubic-bezier(.25,.8,.25,1)!important}
 html body .mmb::after{transition:opacity .14s ease .03s!important}
 html body .mmb.open::after{transition:opacity .08s ease!important}
 html body .mm>*{opacity:0!important;translate:none!important;transition:opacity .1s ease!important}
-html body .mm.open>*{opacity:1!important;transition:opacity .14s ease calc(.04s + var(--k,0)*.03s)!important}
+html body .mm.open>*{opacity:1!important;transition:opacity .12s ease calc(.02s + var(--k,0)*.02s)!important}
 .mm .mk{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
 .mm .mi{display:block;translate:0 110%;transition:translate .12s cubic-bezier(.4,0,1,1)}
-.mm.open .mi{translate:0 0;transition:translate .26s cubic-bezier(.25,.8,.25,1) calc(.04s + var(--k,0)*.03s)}
+.mm.open .mi{translate:0 0;transition:translate .16s cubic-bezier(.25,.8,.25,1) calc(.02s + var(--k,0)*.02s)}
 html body .mm .btn{translate:0 14px!important;transition:opacity .1s ease,translate .12s ease!important}
-html body .mm.open .btn{translate:0 0!important;transition:opacity .14s ease calc(.04s + var(--k,0)*.03s),translate .26s cubic-bezier(.25,.8,.25,1) calc(.04s + var(--k,0)*.03s)!important}
+html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease calc(.02s + var(--k,0)*.02s),translate .16s cubic-bezier(.25,.8,.25,1) calc(.02s + var(--k,0)*.02s)!important}
 .mm a:focus{outline:none}.mm a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}@media (prefers-reduced-motion:reduce){.mm .mi,.mm.open .mi{translate:none;transition:none}html body .mm .btn,html body .mm.open .btn{translate:none!important}}
 </style><script defer src="https://cloud.umami.is/script.js" data-website-id="c9ff3c87-d75d-4dd2-bd52-7607c3a15f9c" data-domains="grupputveckling.se,www.grupputveckling.se"></script>
 </head>
@@ -723,7 +723,7 @@ st.setProperty('--ct',r.top+'px');st.setProperty('--cl',r.left+'px');st.setPrope
 const setMenu=o=>{place();bg.setAttribute('aria-expanded',o);mm.classList.toggle('open',o);$('.mmb').classList.toggle('open',o);const nv=$('.nav');clearTimeout(nv._t);if(o)nv.classList.add('mopen');else nv._t=setTimeout(()=>nv.classList.remove('mopen'),200);document.documentElement.style.overflow=o?'hidden':'';if(o)setTimeout(()=>mm.querySelector('a')?.focus({preventScroll:true}),240)};
 bg.addEventListener('click',()=>setMenu(bg.getAttribute('aria-expanded')!=='true'));
 mm.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';const t=h.startsWith('#')&&document.querySelector(h);setMenu(false);if(t){e.preventDefault();window.scrollTo({top:window.__ancY(t),behavior:'instant'});history.replaceState(null,'',h)}});
-window.__fixHash=()=>{const s=location.hash;let t=null;try{t=s.length>1&&document.querySelector(decodeURIComponent(s))}catch(e){}if(t&&window.__ancY){history.scrollRestoration='manual';scrollTo({top:window.__ancY(t),behavior:'instant'})}};window.__fixHash();addEventListener('load',()=>window.__fixHash());
+window.__fixHash=()=>{const s=location.hash;let t=null;try{t=s.length>1&&document.querySelector(decodeURIComponent(s))}catch(e){}if(t&&window.__ancY){history.scrollRestoration='manual';scrollTo({top:window.__ancY(t),behavior:'instant'})}};window.__fixHash();let __us=0;['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,()=>{__us=1},{passive:true,once:true}));addEventListener('load',()=>{if(!__us)window.__fixHash()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open')){setMenu(false);bg.focus()}});
 addEventListener('click',e=>{if(mm.classList.contains('open')&&!mm.contains(e.target)&&!bg.contains(e.target))setMenu(false)});
 addEventListener('resize',place);place();document.fonts?.ready.then(place);new ResizeObserver(place).observe($('.nav'));requestAnimationFrame(()=>$('.mmb').classList.add('ready'));
