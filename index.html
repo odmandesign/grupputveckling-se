@@ -741,8 +741,9 @@ const f=n=>{const x=Math.max(0,Math.min(1,(n-t0)/1300)),k=1-Math.pow(1-x,3);b.te
 $$('.biz .nums>div').forEach(c=>{const b=c.querySelector('[data-n]');b.dataset.t=b.textContent;b.textContent=b.textContent.replace(/\d+/g,'0');io2.observe(c)})})();
 
 /* reveal */
-const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((x,y)=>x.boundingClientRect.top-y.boundingClientRect.top||x.boundingClientRect.left-y.boundingClientRect.left).forEach((e,i)=>{e.target.style.setProperty('--i',Math.min(i,4));io.unobserve(e.target);const im=e.target.querySelector('.prom img');const go=()=>e.target.classList.add('on');if(im&&im.decode){Promise.race([im.decode().catch(()=>0),new Promise(r=>setTimeout(r,600))]).then(go)}else go()})},{rootMargin:'0px 0px 0px 0px'});
+const io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).sort((x,y)=>x.boundingClientRect.top-y.boundingClientRect.top||x.boundingClientRect.left-y.boundingClientRect.left).forEach((e,i)=>{io.unobserve(e.target);const t=e.target;if(t.closest('.prom')){t.style.setProperty('--i',0);if(e.boundingClientRect.top<innerHeight*.75)t.style.transition='none'}else t.style.setProperty('--i',Math.min(i,4));t.classList.add('on')})},{rootMargin:'0px 0px 0px 0px'});
 $$('.rv').forEach(el=>io.observe(el));
+const iop=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;iop.unobserve(e.target);$$('img',e.target).forEach(im=>im.decode&&im.decode().catch(()=>0))}),{rootMargin:'0px 0px 200% 0px'});$$('[data-prom]').forEach(el=>iop.observe(el));
 }
 </script>
 <script>
