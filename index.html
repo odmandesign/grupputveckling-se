@@ -456,7 +456,7 @@ html[data-img] .team .ph img{filter:grayscale(1) contrast(1.08) brightness(1.06)
 .foot .btn{--bg:var(--ink)!important;color:#fff!important}
 .foot .btn *{color:#fff!important}
 </style><style>/* Hover-system: 200–300 ms, bara på enheter med riktig hover */
-.btn{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,color .22s ease!important}
+.btn{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,color .22s ease!important}.btn.rv{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,color .22s ease!important;transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s,0s,0s!important}
 .btn::after{transition:background-color .22s ease!important}
 .btn:active{transform:translateY(0) scale(.98)!important;transition-duration:.08s!important}
 .btn:focus-visible,.tl:focus-visible,.lk a:focus-visible,.ft-cols a:focus-visible,.faq summary:focus-visible,.opt button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -676,7 +676,7 @@ $('[data-steps]').innerHTML=D.steps.map((s,i)=>`<li class="card rv" style="--i:$
 $('[data-offer]').innerHTML=D.offer.map((o,i)=>`<article class="card rv" style="--i:${i}"><h3>${o[0]}</h3><p>${o[1]}</p><ul>${o[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn sm" href="#kontakt">Boka gratis samtal</a></article>`).join('');
 $('[data-quiz]').innerHTML=`<h2>Hur trygg är er grupp?</h2><p>Fem påståenden byggda på Googles fem nycklar till fungerande team. Svaret kommer direkt.</p><ol>${D.quiz.map((q,i)=>`<li><p>${q}</p><div class="opt" role="group" aria-label="Fråga ${i+1}">${['Stämmer','Delvis','Stämmer inte'].map((o,j)=>`<button type="button" data-v="${2-j}" aria-pressed="false">${o}</button>`).join('')}</div></li>`).join('')}</ol><p class="res" aria-live="polite">Svara på alla fem för att se resultatet.</p><form class="mail" data-mail name="ovningar" method="POST"><label class="sr" for="qm">Din e-post</label><input id="qm" name="epost" type="email" placeholder="din@epost.se" autocomplete="email" required><button class="btn sm" type="submit">Hämta 3 övningar</button></form><p class="ok" aria-live="polite"></p>`;
 $('[data-team]').innerHTML=D.team.map((t,i)=>`<article class="card rv${t[0]==='+'?' more':''}" style="--i:${i}"><div class="ph">${t[3]?`<img src="img/team/${t[3]}.jpg" alt="${t[1]}" decoding="async">`:t[0]+(t[0]==='+'?'':'<small>foto kommer</small>')}</div><div class="tx"><h3>${t[1]}</h3><p>${t[2]}</p></div></article>`).join('');
-$('[data-faq]').innerHTML=D.faq.map(f=>`<details><summary>${f[0]}<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>${f[1]}</p></div></details>`).join('');
+$('[data-faq]').innerHTML=D.faq.map((f,i)=>`<details class="rv" style="--i:${i}"><summary>${f[0]}<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>${f[1]}</p></div></details>`).join('');
 /* FAQ: mjuk höjdanimation åt båda håll */
 $$('.faq details').forEach(d=>{const sm=d.querySelector('summary'),a=d.querySelector('.ans');let an;const red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 d._close=()=>{if(!d.open)return;an?.cancel();d.classList.remove('is-open');if(red()){d.open=false;return}const h=a.offsetHeight;an=a.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:260,easing:'cubic-bezier(.65,0,.35,1)'});an.onfinish=()=>{d.open=false;an=null}};
