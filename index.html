@@ -5,9 +5,9 @@
 <script>window.gtrack=function(n,p){var t=0,f=function(){if(window.umami&&umami.track){umami.track(n,p)}else if(t++<10){setTimeout(f,500)}};f()}</script>
 <link rel="preload" as="image" href="img/g/hero-par.jpg"><link rel="preload" as="image" href="img/g/ai-hero-liten.jpg">
 <style>html.pl::after{content:"";position:fixed;inset:0;background:#fff;z-index:2147483647;transition:opacity .3s ease;pointer-events:none}html.pl.rdy::after{opacity:0}html.pl img:not(.ld):not(.rv img){opacity:0}html.pl img{transition:opacity .3s ease}@media (prefers-reduced-motion:reduce){html.pl::after,html.pl img{transition:none}}
-/* bildkort: höjden reserveras av figuren, inte bilden (Safari-hopp) */
-.prom figure.ph{aspect-ratio:4/3;overflow:hidden;flex:none;border-radius:calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw)) 0 0}
-.prom figure.ph img{position:absolute;inset:0;width:100%;height:100%!important;aspect-ratio:auto!important}
+/* bildkort = samma uppbyggnad som teamkorten */
+.prom .ph{aspect-ratio:4/3;overflow:clip;border-radius:calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw)) 0 0}
+html[data-img] .prom .ph img{display:block;width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover;border:0!important;border-radius:0!important}
 </style>
 <script>(function(){var d=document,h=d.documentElement;h.classList.add('pl');d.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);d.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);var done=0;function go(){if(done)return;done=1;window.__fixHash&&window.__fixHash();d.querySelectorAll('img').forEach(function(i){if(i.complete)i.classList.add('ld')});requestAnimationFrame(function(){h.classList.add('rdy')})}setTimeout(go,2500);d.addEventListener('DOMContentLoaded',function(){var w=[d.fonts?d.fonts.ready:0];d.querySelectorAll('.hero img').forEach(function(i){if(!i.complete)w.push(new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}))});Promise.all(w).then(go)})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -234,7 +234,7 @@ html[data-font=affisch] .tape{font-family:var(--fd);-webkit-text-stroke:var(--fd
 .prom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:var(--s5);margin-top:var(--s7)}
 @media(max-width:1000px){.prom{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.prom{grid-template-columns:minmax(0,1fr)}}
-.prom .card{padding:0;display:flex;flex-direction:column}.prom .tx{flex:1}
+.prom .card{padding:0}
 
 .prom .ph img{aspect-ratio:4/3;border:0!important;box-shadow:none!important;border-radius:calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw)) 0 0!important;border-bottom:var(--bw) solid var(--ink)!important}
 .prom .tx{padding:var(--s5)}
@@ -691,7 +691,7 @@ const t=D.tape.map(x=>`<span>${x}</span><b>✦</b>`).join('');$('[data-tape]').i
 const LW={"lerum": 84, "molndal": 29, "ale": 19, "alingsas": 129, "goteborg": 90, "skovde": 84, "castellum": 117, "partille": 84};const lu='<ul>'+D.logos.map(l=>`<li><img decoding="async" src="logos/${l[0]}.svg" alt="${l[1]}" width="${LW[l[0]]}" height="30"></li>`).join('')+'</ul>';
 $('[data-logos]').innerHTML=lu;
 $('[data-pains]').innerHTML=D.pains.map((p,i)=>`<li class="card rv" style="--i:${i}">${p}</li>`).join('');
-$('[data-prom]').innerHTML=D.prom.map((p,i)=>`<article class="card rv" style="--i:${i}"><figure class="ph"><img src="img/g/${p[0]}.jpg" alt="" decoding="async"></figure><div class="tx"><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');
+$('[data-prom]').innerHTML=D.prom.map((p,i)=>`<article class="card"><div class="ph"><img src="img/g/${p[0]}.jpg" alt="" decoding="async"></div><div class="tx rv"><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');
 $('[data-qs]').innerHTML=`<figure class="card rv qstat" style="--i:0"><b class="ef-n">19/20</b><span class="ef-l">deltagare skulle <b>rekommendera workshopen</b> till andra</span><div class="ef-seg" style="--n:20;--g:4px" aria-hidden="true"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></div></figure>`+D.qs.map((q,i)=>`<figure class="card rv" style="--i:${i+1}">”${q[0]}”<figcaption>${q[1]}</figcaption></figure>`).join('');
 $('[data-steps]').innerHTML=D.steps.map((s,i)=>`<li class="card rv" style="--i:${i}"><b class="no">${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small></li>`).join('');
 $('[data-offer]').innerHTML=D.offer.map((o,i)=>`<article class="card rv" style="--i:${i}"><h3>${o[0]}</h3><p>${o[1]}</p><ul>${o[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn sm" href="#kontakt">Boka gratis samtal</a></article>`).join('');
