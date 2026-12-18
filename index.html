@@ -361,7 +361,7 @@ form.f{display:grid;gap:var(--s4)}
 @media(max-width:700px){.stick{display:flex;position:fixed;left:var(--s3);right:var(--s3);bottom:var(--s3);z-index:35;transition:transform .3s,opacity .3s}.stick.away{transform:translateY(140%);opacity:0;pointer-events:none}.nav .in>.btn{display:none}}
 
 /* Reveal: fade in + liten rörelse uppåt, stagger */
-.pre .rv{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.pre .rv{opacity:0;translate:0 12px;transition:opacity .3s ease,translate .3s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*50ms)}
 .pre .rv.on{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pre .rv{opacity:1;translate:none}html{scroll-behavior:auto}}
 
@@ -456,7 +456,7 @@ html[data-img] .team .ph img{filter:grayscale(1) contrast(1.08) brightness(1.06)
 .foot .btn{--bg:var(--ink)!important;color:#fff!important}
 .foot .btn *{color:#fff!important}
 </style><style>/* Hover-system: 200–300 ms, bara på enheter med riktig hover */
-.btn{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,color .22s ease!important}.btn.rv{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1),transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,color .22s ease!important;transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s,0s,0s!important}
+.btn{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,color .22s ease!important}.btn.rv{transition:opacity .3s ease,translate .3s cubic-bezier(.2,.7,.2,1),transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,color .22s ease!important;transition-delay:calc(var(--i,0)*50ms),calc(var(--i,0)*50ms),0s,0s,0s!important}
 .btn::after{transition:background-color .22s ease!important}
 .btn:active{transform:translateY(0) scale(.98)!important;transition-duration:.08s!important}
 .btn:focus-visible,.tl:focus-visible,.lk a:focus-visible,.ft-cols a:focus-visible,.faq summary:focus-visible,.opt button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -718,7 +718,7 @@ const f=n=>{const x=Math.max(0,Math.min(1,(n-t0)/1300)),k=1-Math.pow(1-x,3);b.te
 $$('.biz .nums>div').forEach(c=>{const b=c.querySelector('[data-n]');b.dataset.t=b.textContent;b.textContent=b.textContent.replace(/\d+/g,'0');io2.observe(c)})})();
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px 10% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 }
 </script>
