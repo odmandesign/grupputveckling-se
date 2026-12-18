@@ -24,8 +24,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Grupputveckling.se", "url": "https://grupputveckling.se/", "telephone": "+46729112331", "areaServed": "SE", "description": "Workshops i grupputveckling med improvisation som metod. Gruppen lär känna varandra på riktigt, löser problem snabbare och stannar kvar längre. Boka ett gratis samtal.", "image": "https://grupputveckling.se/og.jpg", "parentOrganization": {"@type": "Organization", "name": "Artevo AB", "taxID": "559399-2497"}}</script>
 
 <title>Grupputveckling.se – Workshops som gör er grupp trygg och effektiv</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600;700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
+<style>@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}@font-face{font-family:IF;src:local("Arial"),local("ArialMT");size-adjust:107.12%;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%}</style>
 <style>
 /* ===== Tokens (designregler.md) ===== */
 :root{
@@ -41,7 +41,7 @@ html[data-pal=sand]{--ink:#2b2320;--cream:#fffaf3;--peach:#f1e2cc;--apri:#ec7e62
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 var(--t17)/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 var(--t17)/1.6 Inter,IF,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 p{margin:0 0 var(--s4);max-width:60ch}
 a{color:inherit}
@@ -53,7 +53,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* Rubriker: två varianter */
 h1,h2,h3{margin:0 0 var(--s5);line-height:1.1}
 h1{font-size:var(--t1)}h2{font-size:var(--t2)}h3{font-size:var(--t21);line-height:1.2;margin-bottom:var(--s2)}
-html[data-font=mjuk] :is(h1,h2,.big,.logo,.nums b,.quo blockquote){font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;letter-spacing:-.02em}
+html[data-font=mjuk] :is(h1,h2,.big,.logo,.nums b,.quo blockquote){font-family:'Bricolage Grotesque',Inter,IF,sans-serif;font-weight:800;letter-spacing:-.02em}
 html[data-font=affisch] :is(h1,h2,.big,.logo,.nums b,.quo blockquote){font-family:var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;font-weight:400;text-transform:uppercase;letter-spacing:0}
 html[data-font=affisch] h1{line-height:1.1}
 .lead{font-size:var(--t21);line-height:1.5}
@@ -153,7 +153,7 @@ html[data-img=rund] .prom .ph img{border-radius:var(--radi) var(--radi) 0 0}
 .col .s{position:absolute;width:44%;left:0;bottom:0;transform:rotate(-6deg)}
 .col .s img{aspect-ratio:1}
 html[data-img=rund] .col .s img{border-radius:50%!important}
-.stk{position:absolute;right:-8px;top:0;z-index:2;--bg:var(--pink);border:var(--bw) solid var(--ink);border-radius:8px;--r:8px;--d:4px;padding:var(--s3) var(--s4);font:700 var(--t14)/1.35 Inter,sans-serif;max-width:14em;transform:rotate(6deg)}
+.stk{position:absolute;right:-8px;top:0;z-index:2;--bg:var(--pink);border:var(--bw) solid var(--ink);border-radius:8px;--r:8px;--d:4px;padding:var(--s3) var(--s4);font:700 var(--t14)/1.35 Inter,IF,sans-serif;max-width:14em;transform:rotate(6deg)}
 /* hero helbild */
 .hero .bg{display:none}
 html[data-hero=helbild] .hero{position:relative;overflow:hidden;min-height:min(88vh,820px);display:flex;align-items:flex-end;padding-top:var(--s10)}
@@ -201,7 +201,7 @@ html[data-font=affisch] .tape{font-family:var(--fd);-webkit-text-stroke:var(--fd
 .mq ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--s5) var(--s6);list-style:none;margin:0 auto;padding:0;max-width:1240px}
 .mq img{height:40px;width:auto}
 @media(max-width:600px){.mq ul{gap:var(--s5) var(--s6)}.mq img{height:30px;width:auto;max-width:42vw}}
-.mq .wm{font:700 26px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.mq .wm{font:700 26px/1 Inter,IF,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* Känner ni igen er */
@@ -327,12 +327,12 @@ html[data-q=bubbla] .qs figure{border-radius:28px 28px 28px 4px;margin-bottom:va
 .team .card{padding:0}.team .ph{border-radius:calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw)) 0 0}
 .team .ph{aspect-ratio:1;display:grid;place-content:center;justify-items:center;background:var(--peach);border-bottom:var(--bw) solid var(--ink);font:400 var(--t2)/1 var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;text-align:center}
 .team .ph:has(img){display:block;padding:0;overflow:clip}html[data-img] .team .ph img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
-.team .ph small{display:block;font:600 var(--t14) Inter,sans-serif;margin-top:var(--s2);opacity:.7}
+.team .ph small{display:block;font:600 var(--t14) Inter,IF,sans-serif;margin-top:var(--s2);opacity:.7}
 .team .tx{padding:var(--s4) var(--s5) var(--s5)}.team h3{margin-bottom:var(--s1)}.team p{font-size:var(--t14);margin:0}
 .team .more .ph{background:var(--butter)}
 /* (gammal) */
 .pt{aspect-ratio:1;border-radius:50%;background:var(--apri);border:var(--bw) solid var(--ink);display:grid;place-items:center;text-align:center;font:800 var(--t2)/1 'Bricolage Grotesque',sans-serif;max-width:280px}
-.pt small{display:block;font:600 var(--t14) Inter,sans-serif}
+.pt small{display:block;font:600 var(--t14) Inter,IF,sans-serif}
 
 /* FAQ */
 .faq details{border-bottom:2px solid var(--ink)}.faq details:first-child{border-top:2px solid var(--ink)}
@@ -358,7 +358,7 @@ form.f{display:grid;gap:var(--s4)}
 .ft-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5) var(--s7);padding-bottom:var(--s8);border-bottom:2px solid color-mix(in srgb,var(--cream) 25%,transparent)}
 .ft-big{margin:0;font:400 var(--t2)/1.1 var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;text-transform:uppercase;max-width:14ch}
 .ft-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--s6);padding:var(--s7) 0;font-size:var(--t17)}
-.ft-cols h3{font:700 var(--t14)/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--butter);margin:0 0 var(--s3)}
+.ft-cols h3{font:700 var(--t14)/1.2 Inter,IF,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--butter);margin:0 0 var(--s3)}
 .ft-cols a,.ft-cols>div>span{display:block;padding:var(--s1) 0;text-decoration:none;color:var(--cream)}
 @media(hover:hover){.ft-cols a:hover{color:var(--butter)}}
 .ft-word{max-width:1240px;margin:0 auto;font:400 min(13.4vw,178px)/.8 var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;text-transform:uppercase;color:var(--butter);white-space:nowrap;translate:0 .12em;letter-spacing:-.01em}
@@ -404,7 +404,7 @@ html[data-img=ram] figure.ph{filter:none}
 
 
 /* Färg 2b: Gul (Tegel-versionen) */
-html[data-pal=gul2]{--ink:#1f1b12;--cream:#fbf8f0;--peach:#ffffff;--apri:#ffbf1f;--butter:#f2e2a8;--pink:#fff;--white:#fff;--fd:Inter,system-ui,sans-serif;--fds:0}
+html[data-pal=gul2]{--ink:#1f1b12;--cream:#fbf8f0;--peach:#ffffff;--apri:#ffbf1f;--butter:#f2e2a8;--pink:#fff;--white:#fff;--fd:Inter,IF,system-ui,sans-serif;--fds:0}
 /* rubriker: gemener, lugnt typsnitt */
 :is(html[data-font=affisch] :is(h1,h2,.big,.logo,.nums b,.quo blockquote),.mm a:not(.btn),html[data-font=affisch] .tape,.poster .n,.ef-n,.team .ph,.ft-big,.ft-word){text-transform:none!important;font-family:var(--fd)!important;font-weight:700!important;letter-spacing:-.035em!important;-webkit-text-stroke:0!important}
 .logo{letter-spacing:-.01em!important}
@@ -688,7 +688,7 @@ faq:[['Måste man vara bra på att improvisera?','Nej. Övningarna är prestatio
 };
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const t=D.tape.map(x=>`<span>${x}</span><b>✦</b>`).join('');$('[data-tape]').innerHTML=t+t+t+t;
-const lu='<ul>'+D.logos.map(l=>`<li><img decoding="async" src="logos/${l[0]}.svg" alt="${l[1]}"></li>`).join('')+'</ul>';
+const LW={"lerum": 84, "molndal": 29, "ale": 19, "alingsas": 129, "goteborg": 90, "skovde": 84, "castellum": 117, "partille": 84};const lu='<ul>'+D.logos.map(l=>`<li><img decoding="async" src="logos/${l[0]}.svg" alt="${l[1]}" width="${LW[l[0]]}" height="30"></li>`).join('')+'</ul>';
 $('[data-logos]').innerHTML=lu;
 $('[data-pains]').innerHTML=D.pains.map((p,i)=>`<li class="card rv" style="--i:${i}">${p}</li>`).join('');
 $('[data-prom]').innerHTML=D.prom.map((p,i)=>`<article class="card rv" style="--i:${i}"><figure class="ph"><img src="img/g/${p[0]}.jpg" alt="" decoding="async"></figure><div class="tx"><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');
