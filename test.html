@@ -22,6 +22,8 @@ html,body{overflow-anchor:none}
 .fe-c h3{margin:var(--s2) 0 var(--s2)}.fe-c p{margin:0;font-size:var(--t17)}
 .fe-l{display:inline-block;font-size:var(--t14);padding:2px 10px;border-radius:999px;background:#e6e6e3}
 .fe-lg{background:var(--apri)}
+
+.fe2{display:grid;gap:var(--s4);align-content:start}.fe2-c{margin:0}.fe2 .fe-ph{border-radius:var(--rad)}.fe2-c figcaption{margin-top:var(--s2);font-size:var(--t14);font-weight:600;display:flex;gap:var(--s2);align-items:center}
 </style>
 <script>(function(){var d=document,h=d.documentElement;h.classList.add('pl');d.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);d.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);var done=0;function go(){if(done)return;done=1;window.__fixHash&&window.__fixHash();d.querySelectorAll('img').forEach(function(i){if(i.complete)i.classList.add('ld')});requestAnimationFrame(function(){h.classList.add('rdy')})}setTimeout(go,2500);d.addEventListener('DOMContentLoaded',function(){var w=[d.fonts?d.fonts.ready:0];d.querySelectorAll('.hero img').forEach(function(i){if(!i.complete)w.push(new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}))});Promise.all(w).then(go)})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -605,15 +607,15 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
     <p class="rv" style="--i:2">En föreläsning om trygghet ändrar sällan hur folk beter sig på måndag. <b>Improvisation tränar själva beteendena</b>: att lyssna, ta initiativ, bygga vidare på andras idéer och hantera misstag utan prestige. Det är samma beteenden som <b>skiljer högpresterande team från resten</b>.</p>
     <p class="rv" style="--i:3">Övningarna görs i par och smågrupper och <b>kopplas hela tiden till er vardag</b>. <b>Ingen scen, ingen publik, ingen behöver vara rolig.</b></p>
   </div>
-  <figure class="c-b ph rv" style="--i:2"><img decoding="async" src="img/g/varfor-pepp.jpg" alt="Kollegor i gula tröjor peppar en skrattande kollega" style="aspect-ratio:4/5"></figure>
+  <div class="c-b fe2 rv" style="--i:2">
+    <figure class="fe2-c"><div class="fe-ph fe-grå"><span>Bild kommer: gruppen i grått</span></div><figcaption><b class="fe-l">Före</b> Vanlig teambuilding</figcaption></figure>
+    <figure class="fe2-c"><div class="fe-ph fe-gul"><span>Bild kommer: gruppen i gult</span></div><figcaption><b class="fe-l fe-lg">Efter</b> Grupputveckling med improvisation</figcaption></figure>
+  </div>
 </div></section>
 
-<section class="band fe"><div class="in">
-  <h2>Samma grupp. Före och efter.</h2>
-  <div class="fe-g">
-    <figure class="card rv fe-c"><div class="fe-ph fe-grå"><span>Bild kommer: gruppen i grått</span></div><figcaption><b class="fe-l">Före</b><h3>Vanlig teambuilding</h3><p>Kul en dag. Sen pratar samma tre på mötena igen, och idéerna dör innan någon sagt dem högt.</p></figcaption></figure>
-    <figure class="card rv fe-c" style="--i:1"><div class="fe-ph fe-gul"><span>Bild kommer: gruppen i gult</span></div><figcaption><b class="fe-l fe-lg">Efter</b><h3>Grupputveckling med improvisation</h3><p>När allt är nytt för alla faller invanda roller bort. Ni <b>lär känna varandra på riktigt</b>, och det håller i vardagen.</p></figcaption></figure>
-  </div>
+<section class="band"><div class="in">
+  <h2>Det här får gruppen</h2>
+  <div class="prom" data-prom></div>
 </div></section>
 
 <section class="band biz"><div class="in bz">
@@ -629,11 +631,6 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
     <div class="rv" style="--i:2"><b data-n>81 %</b>lägre frånvaro</div>
     <div class="rv" style="--i:3"><b data-n>18 %</b>högre produktivitet</div>
   </div>
-</div></section>
-
-<section class="band"><div class="in">
-  <h2>Det här får gruppen</h2>
-  <div class="prom" data-prom></div>
 </div></section>
 
 <section class="band quo"><span class="bgm cloud p-tr" aria-hidden="true"></span><div class="in">
