@@ -12,18 +12,6 @@ html[data-img] .prom .ph img{display:block;width:100%;height:100%;aspect-ratio:a
 /* Scroll anchoring av: WebKit (Safari/Brave på iOS) flyttar annars sidan när bildkorten i "Det här får gruppen" glider in. Avstängt per kort räckte inte (testat 2026-12-18). */
 html,body{overflow-anchor:none}
 
-/* Före/efter (förslag) */
-.fe-k{font-size:var(--t14);font-weight:600;letter-spacing:.02em;margin:0 0 var(--s2);opacity:.7}
-.fe-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--s5);margin-top:var(--s6)}
-.fe .card.fe-c{margin:0;padding:0!important;overflow:clip}
-.fe-ph{aspect-ratio:4/3;display:grid;place-items:center;font-weight:600;font-size:var(--t14);border-radius:calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw)) 0 0}
-.fe-grå{background:#d9d9d6;color:#555}.fe-gul{background:var(--apri);color:var(--ink)}
-.fe-c figcaption{padding:var(--s5)}
-.fe-c h3{margin:var(--s2) 0 var(--s2)}.fe-c p{margin:0;font-size:var(--t17)}
-.fe-l{display:inline-block;font-size:var(--t14);padding:2px 10px;border-radius:999px;background:#e6e6e3}
-.fe-lg{background:var(--apri)}
-
-.fe2{display:grid;gap:var(--s4);align-content:start}.fe2-c{margin:0}.fe2 .fe-ph{border-radius:var(--rad)}.fe2-c figcaption{margin-top:var(--s2);font-size:var(--t14);font-weight:600;display:flex;gap:var(--s2);align-items:center}
 </style>
 <script>(function(){var d=document,h=d.documentElement;h.classList.add('pl');d.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);d.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);var done=0;function go(){if(done)return;done=1;window.__fixHash&&window.__fixHash();d.querySelectorAll('img').forEach(function(i){if(i.complete)i.classList.add('ld')});requestAnimationFrame(function(){h.classList.add('rdy')})}setTimeout(go,2500);d.addEventListener('DOMContentLoaded',function(){var w=[d.fonts?d.fonts.ready:0];d.querySelectorAll('.hero img').forEach(function(i){if(!i.complete)w.push(new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}))});Promise.all(w).then(go)})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -603,14 +591,11 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
 <section class="band"><div class="in g">
   <div class="c-a">
     <h2>Varför improvisation?</h2>
-    <p class="lead rv" style="--i:1">Vi bygger trygghet med improvisation, för att det förändrar beteenden, inte bara åsikter.</p>
+    <p class="lead rv" style="--i:1">Vi har valt improvisation för att det är ett av de mest effektiva sätten att bygga trygghet. Det förändrar beteenden, inte bara åsikter.</p>
     <p class="rv" style="--i:2">En föreläsning om trygghet ändrar sällan hur folk beter sig på måndag. <b>Improvisation tränar själva beteendena</b>: att lyssna, ta initiativ, bygga vidare på andras idéer och hantera misstag utan prestige. Det är samma beteenden som <b>skiljer högpresterande team från resten</b>.</p>
     <p class="rv" style="--i:3">Övningarna görs i par och smågrupper och <b>kopplas hela tiden till er vardag</b>. <b>Ingen scen, ingen publik, ingen behöver vara rolig.</b></p>
   </div>
-  <div class="c-b fe2 rv" style="--i:2">
-    <figure class="fe2-c"><div class="fe-ph fe-grå"><span>Bild kommer: gruppen i grått</span></div><figcaption><b class="fe-l">Före</b> Vanlig teambuilding</figcaption></figure>
-    <figure class="fe2-c"><div class="fe-ph fe-gul"><span>Bild kommer: gruppen i gult</span></div><figcaption><b class="fe-l fe-lg">Efter</b> Grupputveckling med improvisation</figcaption></figure>
-  </div>
+  <figure class="c-b ph rv" style="--i:2"><img decoding="async" src="img/g/varfor-pepp.jpg" alt="Kollegor i gula tröjor peppar en skrattande kollega" style="aspect-ratio:4/5"></figure>
 </div></section>
 
 <section class="band"><div class="in">
