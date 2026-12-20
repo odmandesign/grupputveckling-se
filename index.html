@@ -770,5 +770,6 @@ requestAnimationFrame(step);history.pushState(null,'',h)},true);
 
 addEventListener('load',()=>{const n=document.querySelector('.nav');if(n&&!n.classList.contains('mopen'))window.__nh=n.getBoundingClientRect().bottom});addEventListener('resize',()=>{const n=document.querySelector('.nav');if(n&&!n.classList.contains('mopen'))window.__nh=n.getBoundingClientRect().bottom});
 </script><script>{const n=document.querySelector('.nav');const f=()=>n.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f()}</script>
+<script>/* Ordbilden i footern fyller hela bredden */(function(){function fit(){var e=document.querySelector('.ft-word');if(!e)return;e.style.removeProperty('font-size');e.style.removeProperty('display');var bw=e.getBoundingClientRect().width;e.style.setProperty('display','inline-block','important');e.style.setProperty('font-size','100px','important');var w=e.getBoundingClientRect().width;e.style.removeProperty('display');if(w>0)e.style.setProperty('font-size',(100*bw/w*.995)+'px','important')}(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>
 </body>
 </html>
