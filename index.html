@@ -11,6 +11,7 @@ html[data-img] .prom .ph img{display:block;width:100%;height:100%;aspect-ratio:a
 
 /* Scroll anchoring av: WebKit (Safari/Brave på iOS) flyttar annars sidan när bildkorten i "Det här får gruppen" glider in. Avstängt per kort räckte inte (testat 2026-12-18). */
 html,body{overflow-anchor:none}
+
 </style>
 <script>(function(){var d=document,h=d.documentElement;h.classList.add('pl');d.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);d.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);var done=0;function go(){if(done)return;done=1;window.__fixHash&&window.__fixHash();d.querySelectorAll('img').forEach(function(i){if(i.complete)i.classList.add('ld')});requestAnimationFrame(function(){h.classList.add('rdy')})}setTimeout(go,2500);d.addEventListener('DOMContentLoaded',function(){var w=[d.fonts?d.fonts.ready:0];d.querySelectorAll('.hero img').forEach(function(i){if(!i.complete)w.push(new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}))});Promise.all(w).then(go)})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -587,6 +588,21 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
   </div>
 </div></section>
 
+<section class="band"><div class="in g">
+  <div class="c-a">
+    <h2>Varför improvisation?</h2>
+    <p class="lead rv" style="--i:1">Vi bygger trygghet i grupper med hjälp av improvisation, samma metod som bl.a. <b>Google, Pixar, Uber, PepsiCo och McKinsey</b> använder och som lärs ut på <b>Stanford och MIT</b>. Den förändrar beteenden, inte bara åsikter.</p>
+    <p class="rv" style="--i:2">En föreläsning om trygghet ändrar sällan hur folk beter sig på måndag. <b>Improvisation tränar själva beteendena</b>: att lyssna, ta initiativ, bygga vidare på andras idéer och hantera misstag utan prestige. Det är samma beteenden som <b>skiljer högpresterande team från resten</b>.</p>
+    <p class="rv" style="--i:3">Övningarna görs i par och smågrupper och <b>kopplas hela tiden till er vardag</b>. <b>Ingen scen, ingen publik, ingen behöver vara rolig.</b></p>
+  </div>
+  <figure class="c-b ph rv" style="--i:2"><img decoding="async" src="img/g/varfor-pepp.jpg" alt="Kollegor i gula tröjor peppar en skrattande kollega" style="aspect-ratio:4/5"></figure>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Det här får gruppen</h2>
+  <div class="prom" data-prom></div>
+</div></section>
+
 <section class="band biz"><div class="in bz">
   <div class="bz-a">
     <h2>Engagerade team syns på sista raden.</h2>
@@ -602,24 +618,9 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
   </div>
 </div></section>
 
-<section class="band"><div class="in">
-  <h2>Det här får gruppen</h2>
-  <div class="prom" data-prom></div>
-</div></section>
-
 <section class="band quo"><span class="bgm cloud p-tr" aria-hidden="true"></span><div class="in">
   <blockquote>”Det är en större värme mellan kollegorna nu.”</blockquote><cite>Sabina, Lerums kommun</cite>
   <div class="qs tilt" data-qs></div>
-</div></section>
-
-<section class="band"><div class="in g">
-  <div class="c-a">
-    <h2>Varför improvisation?</h2>
-    <p class="lead rv" style="--i:1">För att det förändrar beteenden, inte bara åsikter.</p>
-    <p class="rv" style="--i:2">En föreläsning om trygghet ändrar sällan hur folk beter sig på måndag. <b>Improvisation tränar själva beteendena</b>: att lyssna, ta initiativ, bygga vidare på andras idéer och hantera misstag utan prestige. Det är samma beteenden som <b>skiljer högpresterande team från resten</b>.</p>
-    <p class="rv" style="--i:3">Övningarna görs i par och smågrupper och <b>kopplas hela tiden till er vardag</b>. <b>Ingen scen, ingen publik, ingen behöver vara rolig.</b></p>
-  </div>
-  <figure class="c-b ph rv" style="--i:2"><img decoding="async" src="img/g/varfor-pepp.jpg" alt="Kollegor i gula tröjor peppar en skrattande kollega" style="aspect-ratio:4/5"></figure>
 </div></section>
 
 <section class="band"><div class="in">
@@ -681,7 +682,7 @@ const D={
 tape:['Fånga varje idé','Bygg trygga grupper','Ta sunda risker','Krocka konstruktivt','Misslyckas smart','Lyssna på riktigt'],
 logos:[['lerum','Lerums kommun'],['molndal','Mölndals stad'],['ale','Ale kommun'],['goteborg','Göteborgs Stad'],['skovde','Skövde kommun'],['alingsas','Alingsås kommun'],['partille','Partille kommun'],['castellum','Castellum']],
 pains:['Samma tre personer pratar på varje möte.','Idéer dör innan någon hunnit säga dem högt.','Alla håller med på mötet. Sen händer ingenting.','Misstag döljs i stället för att delas.','Det skaver mellan kollegor, men ingen tar upp det.'],
-prom:[['ai-trygghet','Bygga trygghet','Fler säger vad de tänker, så <b>problem upptäcks medan de är små</b>.'],['ai-risker','Ta sunda risker','Gruppen <b>vågar testa nytt</b> i stället för att köra som vanligt.'],['ai-misslyckas','Misslyckas smart','Misstag delas tidigt och blir <b>lärdomar, inte dyra hemligheter</b>.'],['ide-lappar','Fånga varje idé','Ni bygger på varandras förslag och <b>tar vara på fler idéer</b>.']],
+prom:[['ai-trygghet','Bygga trygghet','Fler säger vad de tänker, så <b>problem upptäcks medan de är små</b>.'],['ai-risker','Ta sunda risker','Gruppen <b>vågar testa nytt</b> i stället för att köra som vanligt.'],['ai-misslyckas','Misslyckas smart','Misstag delas tidigt och blir <b>lärdomar, inte dyra hemligheter</b>.'],['ai-ide','Fånga varje idé','Ni bygger på varandras förslag och <b>tar vara på fler idéer</b>.']],
 qs:[['Nu vågar jag säga saker istället för att vara tyst.','Deltagare'],['Om vi har bra relationer kan vi lösa det mesta.','Christina, Skövde kommun'],['Vi fick se sidor hos varandra som vi inte trodde fanns.','Peter, Göteborgs stad']],
 steps:[['Gratis samtal','Ni berättar om gruppen och vad ni vill uppnå. Vi föreslår ett <b>upplägg för just er</b>.','20 minuter'],['Skräddarsydd workshop','Upplägget <b>byggs för er grupp</b> och genomförs hos er eller i en lokal ni väljer.','2 timmar till heldag'],['Handlingsplan','Gruppen formulerar <b>egna, konkreta åtaganden</b> som dokumenteras och skickas till er.','Samma dag'],['Uppföljning','Vi <b>mäter effekten</b> direkt efter workshopen och igen efter fyra månader.','Efter 4 månader']],
 offer:[['Enskild workshop','För grupper som vill ha en kickstart, en kick-off eller en planeringsdag som märks långt efteråt.',['En workshop','Handlingsplan','Uppföljande mätning']],['Workshopserie','För grupper i förändring: ny chef, omorganisation eller en grupp som kört fast.',['Flera tillfällen','Handlingsplan efter varje','Mätning före och efter']],['Eget tema','Vi bygger workshopen runt er utmaning, till exempel innovation i grupp eller effektiv kommunikation.',['Förarbete med er','Workshop eller serie','Uppföljning']]],
