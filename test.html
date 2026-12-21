@@ -14,7 +14,7 @@ html,body{overflow-anchor:none}
 
 </style>
 <script>(function(){var d=document,h=d.documentElement;h.classList.add('pl');d.addEventListener('load',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);d.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG')t.classList.add('ld')},true);var done=0;function go(){if(done)return;done=1;window.__fixHash&&window.__fixHash();d.querySelectorAll('img').forEach(function(i){if(i.complete)i.classList.add('ld')});requestAnimationFrame(function(){h.classList.add('rdy')})}setTimeout(go,2500);d.addEventListener('DOMContentLoaded',function(){var w=[d.fonts?d.fonts.ready:0];d.querySelectorAll('.hero img').forEach(function(i){if(!i.complete)w.push(new Promise(function(r){i.addEventListener('load',r);i.addEventListener('error',r)}))});Promise.all(w).then(go)})})()</script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Workshops i grupputveckling med improvisation som metod. Gruppen lär känna varandra på riktigt, löser problem snabbare och stannar kvar längre. Boka ett gratis samtal.">
 <meta name="robots" content="noindex"><link rel="canonical" href="https://grupputveckling.se/">
 <meta name="theme-color" content="#ffffff">
@@ -541,6 +541,9 @@ html body .mm.open>*{opacity:1!important;transition:opacity .12s ease calc(.02s 
 html body .mm .btn{translate:0 14px!important;transition:opacity .1s ease,translate .12s ease!important}
 html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease calc(.02s + var(--k,0)*.02s),translate .16s cubic-bezier(.25,.8,.25,1) calc(.02s + var(--k,0)*.02s)!important}
 .mm a:focus{outline:none}.mm a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}@media (prefers-reduced-motion:reduce){.mm .mi,.mm.open .mi{translate:none;transition:none}html body .mm .btn,html body .mm.open .btn{translate:none!important}}
+
+/* iOS Safari: navbaren täcker statusfältet (annars syns innehåll igenom ovanför) */
+.nav{padding-top:env(safe-area-inset-top,0px)}
 </style><script defer src="https://cloud.umami.is/script.js" data-website-id="c9ff3c87-d75d-4dd2-bd52-7607c3a15f9c" data-domains="none.invalid"></script>
 </head>
 <body data-test>
