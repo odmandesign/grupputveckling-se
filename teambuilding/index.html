@@ -23,7 +23,10 @@
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:clamp(64px,7vw,96px);--s10:clamp(80px,10vw,144px);
   /* 4px-system: luft, radavstånd, kontrollhöjder och radier är multiplar av 4. Storlek och radavstånd hör ihop: --t-m går alltid med --l-m. */
   --t-s:14px;--l-s:20px; --t-m:16px;--l-m:24px; --t-l:20px;--l-l:28px; --t-xl:28px;--l-xl:36px;
-  --t2:clamp(min(36px,10vw),4.2vw,56px);--t1:clamp(44px,6.2vw,88px);--pad:max(5vw,16px);
+  /* RUBRIKSTANDARD, gäller alla sidor. Ändra bara här, aldrig per sida eller sektion.
+     --t1 = h1, --t2 = h2, --t3 = h3, --t-l = underrubrik i listor, tabeller och frågor. */
+  --t1:40px;--l1:44px; --t2:32px;--l2:36px; --t3:24px;--l3:32px;
+ --pad:max(5vw,16px);
   --rad:12px;--radi:16px;--radb:12px;--bw:4px;
   --ink:#231b33;--cream:#fff8f1;--peach:#ffc9ad;--apri:#ff9e78;--butter:#f2d46f;--pink:#ffc8d6;--white:#fff;
 }
@@ -32,7 +35,12 @@ html[data-pal=lavendel]{--ink:#221d3a;--cream:#fbf9ff;--peach:#dcd4f7;--apri:#9b
 html[data-pal=kobolt]{--ink:#14163a;--cream:#fffaf0;--peach:#d6dcff;--apri:#2335e8;--butter:#ffd23f;--pink:#ff9fbd}
 html[data-pal=sand]{--ink:#2b2320;--cream:#fffaf3;--peach:#f1e2cc;--apri:#ec7e62;--butter:#f3cf62;--pink:#f9c4c0}
 /* Flytande värden avrundas till närmaste 4 px */
-@supports (width:round(1px,4px)){:root{--s9:round(clamp(64px,7vw,96px),4px);--s10:round(clamp(80px,10vw,144px),8px);--pad:round(max(5vw,16px),4px);--t2:round(clamp(min(36px,10vw),4.2vw,56px),4px);--t1:round(clamp(44px,6.2vw,88px),4px)}}
+@supports (width:round(1px,4px)){:root{--s9:round(clamp(64px,7vw,96px),4px);--s10:round(clamp(80px,10vw,144px),8px);--pad:round(max(5vw,16px),4px)}}
+@media(max-width:379px){:root{--t1:36px;--l1:40px;--t2:28px;--l2:32px}}
+@media(max-width:339px){:root{--t1:32px;--l1:36px}}
+@media(min-width:601px){:root{--t1:48px;--l1:52px;--t2:40px;--l2:44px}}
+@media(min-width:1161px){:root{--t1:64px;--l1:72px;--t2:48px;--l2:52px;--t3:28px;--l3:36px}}
+@media(min-width:1280px){:root{--t1:72px;--l1:80px;--t2:52px;--l2:60px}}
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
@@ -46,11 +54,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tbd{border-bottom:2px dashed currentColor;opacity:.75}
 
 /* Rubriker: två varianter */
-h1,h2,h3{margin:0 0 var(--s5);line-height:1.1;line-height:round(up,1.1em,4px)}
-h1{font-size:var(--t1)}h2{font-size:var(--t2)}h3{font-size:var(--t-xl);line-height:var(--l-xl);margin-bottom:var(--s2)}
+h1,h2,h3{margin:0 0 var(--s5)}
+h1{font-size:var(--t1);line-height:var(--l1)}h2{font-size:var(--t2);line-height:var(--l2)}h3{font-size:var(--t3);line-height:var(--l3);margin-bottom:var(--s2)}
 html[data-font=mjuk] :is(h1,h2,.big,.logo,.nums b,.quo blockquote){font-family:'Bricolage Grotesque',Inter,IF,sans-serif;font-weight:800;letter-spacing:-.02em}
 html[data-font=affisch] :is(h1,h2,.big,.logo,.nums b,.quo blockquote){font-family:var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;font-weight:400;text-transform:uppercase;letter-spacing:0}
-html[data-font=affisch] h1{line-height:1.1;line-height:round(up,1.1em,4px)}
 .lead{font-size:var(--t-l);line-height:var(--l-l)}
 
 /* ===== Grid: container 1240, 12 kolumner, gap 24 ===== */
@@ -164,7 +171,7 @@ html[data-hero=helbild] .hero .stk2{display:inline-block}
 .hero .in.g{display:flex;flex-wrap:wrap-reverse;align-items:center;gap:var(--s7)}
 .hero .c-a{flex:3 1 30rem;min-width:0;container-type:inline-size}
 .hero .c-b{flex:2 1 22rem;min-width:0;order:0}
-.hero .c-a h1{font-size:clamp(2.6rem,11.5cqi,5.4rem);font-size:round(clamp(2.6rem,11.5cqi,5.4rem),4px)}
+
 .hero .lead{max-width:40ch}
 .hero .col{container-type:inline-size;padding:0;max-width:none}
 .hero .col .m{margin:7cqi 1cqi 11cqi 10cqi}
@@ -174,8 +181,6 @@ html[data-hero=helbild] .hero .stk2{display:inline-block}
 @container (min-width:34rem){.hero .col .m{margin:4cqi 1cqi 9cqi 22cqi}.hero .col .m img{aspect-ratio:16/10}.hero .col .s{width:33cqi}}
 .hero .in.g{container:hero/inline-size;row-gap:var(--s5)}
 @container hero (width < 52rem){.hero .col .m{margin:13cqi 2cqi 10cqi 14cqi}.hero .col .m img{aspect-ratio:4/3;object-position:62% 50%}.hero .col .s{width:36cqi}}
-@container hero (width < 52rem){.hero .c-a h1{font-size:clamp(2.2rem,10cqi,4.2rem);font-size:round(clamp(2.2rem,10cqi,4.2rem),4px)}}
-@container hero (width < 34rem){.hero .lead{font-size:var(--t-m);line-height:var(--l-m)}.hero .c-a h1{font-size:clamp(2.2rem,11.5cqi,5.4rem);font-size:round(clamp(2.2rem,11.5cqi,5.4rem),4px)}}
 @media(max-width:860px){html[data-hero=helbild] .hero::after{background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--peach) 92%,transparent) 45%,var(--peach) 70%)}}
 
 /* Prestanda: sektioner utanför skärmen ritas inte om (t.ex. vid färgbyte), viktigt på iPhone */
@@ -237,7 +242,7 @@ html[data-font=affisch] .tape{font-family:var(--fd);-webkit-text-stroke:var(--fd
 
 /* Citat */
 .quo{background:var(--pink)}
-.quo blockquote{margin:0;font-size:var(--t2);line-height:1.1;line-height:round(up,1.1em,4px);max-width:20ch}
+.quo blockquote{margin:0;font-size:var(--t2);line-height:var(--l2);max-width:20ch}
 .quo cite{display:block;font-style:normal;font-weight:700;margin-top:var(--s4)}
 .qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);margin-top:var(--s7)}
 @media(max-width:860px){.qs{grid-template-columns:minmax(0,1fr)}}
@@ -322,7 +327,7 @@ html[data-q=bubbla] .qs figure{border-radius:28px 28px 28px 4px;margin-bottom:va
 .team .ph{aspect-ratio:1;display:grid;place-content:center;justify-items:center;background:var(--peach);border-bottom:var(--bw) solid var(--ink);font:400 var(--t2)/1 var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;text-align:center}
 .team .ph:has(img){display:block;padding:0;overflow:clip}html[data-img] .team .ph img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
 .team .ph small{display:block;font:600 var(--t-s)/var(--l-s) Inter,IF,sans-serif;margin-top:var(--s2);opacity:.7}
-.team .tx{padding:var(--s4) var(--s5) var(--s5)}.team h3{margin-bottom:var(--s1)}.team p{font-size:var(--t-s);line-height:var(--l-s);margin:0}
+.team .tx{padding:var(--s4) var(--s5) var(--s5)}.team p{font-size:var(--t-s);line-height:var(--l-s);margin:0}
 .team .more .ph{background:var(--butter)}
 /* (gammal) */
 .pt{aspect-ratio:1;border-radius:50%;background:var(--apri);border:var(--bw) solid var(--ink);display:grid;place-items:center;text-align:center;font:800 var(--t2)/1 'Bricolage Grotesque',sans-serif;max-width:280px}
@@ -351,9 +356,9 @@ form.f{display:grid;gap:var(--s4)}
 .ok{font-weight:700;min-height:1.4em;margin:0}.quiz .mail{gap:var(--s3);margin-top:var(--s5)}.quiz .mail .btn{flex:1 0 auto;min-height:56px;font-size:var(--t-m);line-height:var(--l-m)}.quiz .mail input{flex:999 1 240px;min-height:56px}.quiz .mail+.ok{margin-top:var(--s4);font-size:var(--t-m);line-height:var(--l-m);font-weight:600;min-height:0}.quiz .mail+.ok:empty{margin:0}
 .foot{background:var(--ink);color:var(--cream);padding:var(--s9) var(--pad) 0;overflow:clip}
 .ft-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5) var(--s7);padding-bottom:var(--s8);border-bottom:2px solid color-mix(in srgb,var(--cream) 25%,transparent)}
-.ft-big{margin:0;font:400 var(--t2)/round(up,1.1em,4px) var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;text-transform:uppercase;max-width:14ch}
+.ft-big{margin:0;font:400 var(--t2)/var(--l2) var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;text-transform:uppercase;max-width:14ch}
 .ft-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--s6);padding:var(--s7) 0;font-size:var(--t-m);line-height:var(--l-m)}
-.ft-cols h3{font:700 var(--t-s)/var(--l-s) Inter,IF,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--butter);margin:0 0 var(--s3)}
+.ft-h{font:700 var(--t-s)/var(--l-s) Inter,IF,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--butter);margin:0 0 var(--s3)}
 .ft-cols a,.ft-cols>div>span{display:block;padding:var(--s1) 0;text-decoration:none;color:var(--cream)}
 @media(hover:hover){.ft-cols a:hover{color:var(--butter)}}
 .ft-word{max-width:1240px;margin:0 auto;font:400 min(13.4vw,178px)/.8 var(--fd);-webkit-text-stroke:var(--fds) currentColor;paint-order:stroke fill;text-transform:uppercase;color:var(--butter);white-space:nowrap;translate:0 .12em;letter-spacing:-.01em}
@@ -548,18 +553,19 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
 .nav.scrolled{--navbg:var(--cream)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 <style>/* Undersidor: läsbar text, samma tokens som startsidan */
-.art{padding-top:var(--s7);padding-bottom:0}.art h1{max-width:16ch;font-size:min(var(--t1),10.4vw,72px);font-size:round(down,min(var(--t1),10.4vw,72px),4px)}.txt h2{font-size:min(var(--t2),9.2vw);font-size:round(down,min(var(--t2),9.2vw),4px)}
+.art{padding-top:var(--s7);padding-bottom:0}.art h1{max-width:16ch}
 .art .ph img{aspect-ratio:4/3}
 .crumb{font-size:var(--t-s);line-height:var(--l-s);margin-bottom:var(--s5)}
 .txt{max-width:46rem}
 .art+.band{padding-top:var(--s8)}.txt section+section{margin-top:var(--s8)}.txt h3{margin-top:var(--s6)}
-.txt ul,.txt ol{margin:0 0 var(--s4);padding-left:var(--s5);max-width:60ch}.txt li{margin-bottom:var(--s2)}
+.txt ul,.txt ol{margin:0 0 var(--s4);padding-left:var(--s5);max-width:60ch}.txt li{margin-bottom:var(--s2)}.txt li:has(>h3){margin-bottom:var(--s5)}.txt li>:is(h3,p){margin-top:0}.txt li>p{margin-bottom:0}.txt li:has(>h3)::marker{font:700 var(--t3)/var(--l3) Inter,IF,sans-serif}
 .txt a,.crumb a{text-underline-offset:.2em}
 .tbl{margin:0 0 var(--s5)}
 .tbl table{border-collapse:collapse;width:100%;font-size:var(--t-m);line-height:var(--l-m)}
-.tbl :is(th,td){text-align:left;vertical-align:top;padding:var(--s3) var(--s4) var(--s3) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.tbl :is(th,td){text-align:left;vertical-align:baseline;padding:var(--s3) var(--s4) var(--s3) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.tbl thead th{font-size:var(--t-s);line-height:var(--l-s);font-weight:400;color:color-mix(in srgb,var(--ink) 72%,transparent)}.tbl tbody th{font-size:var(--t-l);line-height:var(--l-l);font-weight:700}
 @media(max-width:600px){.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tbl :is(table,tbody,tr,th,td){display:block}
-.tbl tr{padding:var(--s4) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.tbl :is(th,td){border:0;padding:0 0 var(--s2)}.tbl th::first-letter{text-transform:uppercase}.tbl tbody th{font-size:var(--t-l);line-height:var(--l-l)}.tbl td::before{content:attr(data-l) ": ";font-weight:600}}
+.tbl tr{padding:var(--s4) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.tbl :is(th,td){border:0;padding:0 0 var(--s2)}.tbl th::first-letter{text-transform:uppercase}.tbl td::before{content:attr(data-l);display:block;font-size:var(--t-s);line-height:var(--l-s);color:color-mix(in srgb,var(--ink) 72%,transparent)}}
 .txt .btn{margin-top:var(--s4)}.txt .faq{margin-bottom:var(--s5)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c9ff3c87-d75d-4dd2-bd52-7607c3a15f9c" data-domains="grupputveckling.se,www.grupputveckling.se"></script>
@@ -579,10 +585,10 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
 <section>
 <h2>Varför improvisation som teambuilding?</h2>
 <ul>
-<li><b>Alla börjar från noll.</b> Övningarna är nya för alla, så det spelar ingen roll vem som är chef, vältränad eller van att prata inför folk.</li>
-<li><b>Alla är med hela tiden.</b> Man arbetar i par, smågrupper och helgrupp, och byter ofta. Ingen står och tittar på.</li>
-<li><b>Ni tränar på samarbetet.</b> Övningarna går ut på att lyssna, bygga vidare på varandras idéer och ta misstag med ro. Det är samma saker som behövs på nästa möte.</li>
-<li><b>Det är roligt.</b> Skrattet kommer av det som händer mellan er, inte av att någon försöker vara rolig.</li>
+<li><h3>Alla börjar från noll</h3><p>Övningarna är nya för alla, så det spelar ingen roll vem som är chef, vältränad eller van att prata inför folk.</p></li>
+<li><h3>Alla är med hela tiden</h3><p>Man arbetar i par, smågrupper och helgrupp, och byter ofta. Ingen står och tittar på.</p></li>
+<li><h3>Ni tränar på samarbetet</h3><p>Övningarna går ut på att lyssna, bygga vidare på varandras idéer och ta misstag med ro. Det är samma saker som behövs på nästa möte.</p></li>
+<li><h3>Det är roligt</h3><p>Skrattet kommer av det som händer mellan er, inte av att någon försöker vara rolig.</p></li>
 </ul>
 </section>
 <section>
@@ -621,9 +627,9 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
     <a class="btn" href="/#kontakt">Boka ett gratis samtal</a>
   </div>
   <div class="ft-cols">
-    <div><h3>Kontakt</h3><a href="mailto:hej@grupputveckling.se">hej@grupputveckling.se</a><a href="tel:0729112331">0729-112 331</a></div>
-    <div><h3>Sidan</h3><a href="/#metod">Metoden</a><a href="/#upplagg">Workshops</a><a href="/#test">Testa er grupp</a><a href="/#fragor">Frågor</a></div>
-    <!-- undersidor --><div><h3>Läs mer</h3><a href="/grupputveckling/">Grupputveckling</a><a href="/teambuilding/" aria-current="page">Teambuilding</a><a href="/psykologisk-trygghet/">Psykologisk trygghet</a></div><!-- /undersidor --><div><h3>Företaget</h3><span>Artevo AB</span><span>Org.nr 559399-2497</span></div>
+    <div><p class="ft-h">Kontakt</p><a href="mailto:hej@grupputveckling.se">hej@grupputveckling.se</a><a href="tel:0729112331">0729-112 331</a></div>
+    <div><p class="ft-h">Sidan</p><a href="/#metod">Metoden</a><a href="/#upplagg">Workshops</a><a href="/#test">Testa er grupp</a><a href="/#fragor">Frågor</a></div>
+    <!-- undersidor --><div><p class="ft-h">Läs mer</p><a href="/grupputveckling/">Grupputveckling</a><a href="/teambuilding/" aria-current="page">Teambuilding</a><a href="/psykologisk-trygghet/">Psykologisk trygghet</a></div><!-- /undersidor --><div><p class="ft-h">Företaget</p><span>Artevo AB</span><span>Org.nr 559399-2497</span></div>
   </div>
 </div>
 <div class="ft-word" aria-hidden="true">grupputveckling.se</div>
