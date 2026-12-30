@@ -53,10 +53,6 @@ SIDOR = [
 <li><b>Handlingsplan, samma dag.</b> Gruppen formulerar egna åtaganden. Vi dokumenterar och skickar dem till er.</li>
 <li><b>Uppföljning.</b> Vi mäter direkt efter workshopen och igen efter fyra månader.</li>
 </ol>"""),
-("Vad säger forskningen om improvisation?", """
-<p>I en studie från 2020 fick en grupp improvisera i 20 minuter medan en jämförelsegrupp gjorde liknande övningar efter manus. <b>De som improviserade blev gladare och mer bekväma med att inte veta vad som ska hända.</b> Studien mätte enskilda personer direkt efteråt, inte arbetsgrupper över tid. Därför följer vi upp varje workshop, direkt och efter fyra månader.</p>
-<p>I vår senaste uppföljning skulle 19 av 20 deltagare rekommendera workshopen.</p>
-<p class="src">Källa: Felsman, Gunawardena och Seifert (2020), <a href="https://doi.org/10.1016/j.tsc.2020.100632">Improv experience promotes divergent thinking, uncertainty tolerance, and affective well-being</a>. Thinking Skills and Creativity 35.</p>"""),
 ],
 "faq": [
 ("Hur stor kan gruppen vara?", "Från 3 personer, vanligast upp till 30. Är ni fler delar vi upp er i flera rum eller anpassar formatet."),
@@ -142,9 +138,6 @@ SIDOR = [
 <li><b>Ta emot det som sägs.</b> Tacka den som berättar om ett problem och prata om nästa steg.</li>
 </ol>
 <p class="src">Källa: Edmondson (2018), The Fearless Organization.</p>"""),
-("Vad säger forskningen om improvisation?", """
-<p>I en studie från 2020 fick en grupp improvisera i 20 minuter medan en jämförelsegrupp gjorde liknande övningar efter manus. <b>De som improviserade blev gladare och mer bekväma med att inte veta vad som ska hända.</b> Studien mätte enskilda personer direkt efteråt, inte arbetsgrupper över tid. Därför följer vi upp varje workshop, direkt och efter fyra månader.</p>
-<p class="src">Källa: Felsman, Gunawardena och Seifert (2020), <a href="https://doi.org/10.1016/j.tsc.2020.100632">Improv experience promotes divergent thinking, uncertainty tolerance, and affective well-being</a>. Thinking Skills and Creativity 35.</p>"""),
 ],
 "faq": [
 ("Betyder trygghet att alla ska vara snälla?", "Nej. I en trygg grupp är det lättare att säga emot varandra. Man kan vara oense om en fråga och ändå arbeta bra ihop."),
