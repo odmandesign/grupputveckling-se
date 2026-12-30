@@ -70,7 +70,7 @@ def index_ld(h):
 
 
 CSS = """<style>/* Undersidor: läsbar text, samma tokens som startsidan */
-.art{padding-top:var(--s7);padding-bottom:0}.art h1{max-width:16ch}
+.art{padding-top:var(--s7);padding-bottom:0}.art h1{max-width:16ch;font-size:min(var(--t1),10.4vw,4.4rem)}.txt h2{font-size:min(var(--t2),9.2vw)}
 .art .ph img{aspect-ratio:4/3}
 .crumb{font-size:var(--t14);margin-bottom:var(--s5)}
 .txt{max-width:46rem}
@@ -81,7 +81,7 @@ CSS = """<style>/* Undersidor: läsbar text, samma tokens som startsidan */
 .tbl table{border-collapse:collapse;width:100%;font-size:var(--t17);line-height:1.4}
 .tbl :is(th,td){text-align:left;vertical-align:top;padding:var(--s3) var(--s4) var(--s3) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 @media(max-width:600px){.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tbl :is(table,tbody,tr,th,td){display:block}
-.tbl tr{padding:var(--s4) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.tbl :is(th,td){border:0;padding:0 0 var(--s2)}.tbl th::first-letter{text-transform:uppercase}.tbl td::before{content:attr(data-l) ": ";font-weight:600}}
+.tbl tr{padding:var(--s4) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.tbl :is(th,td){border:0;padding:0 0 var(--s2)}.tbl th::first-letter{text-transform:uppercase}.tbl tbody th{font-size:var(--t21);line-height:1.3}.tbl td::before{content:attr(data-l) ": ";font-weight:600}}
 .txt .btn{margin-top:var(--s4)}.txt .faq{margin-bottom:var(--s5)}
 </style>"""
 
