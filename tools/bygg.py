@@ -75,13 +75,14 @@ CSS = """<style>/* Undersidor: läsbar text, samma tokens som startsidan */
 .crumb{font-size:var(--t-s);line-height:var(--l-s);margin-bottom:var(--s5)}
 .txt{max-width:46rem}
 .art+.band{padding-top:var(--s8)}.txt section+section{margin-top:var(--s8)}.txt h3{margin-top:var(--s6)}
-.txt ul,.txt ol{margin:0 0 var(--s4);padding-left:var(--s5);max-width:60ch}.txt li{margin-bottom:var(--s2)}
+.txt ul,.txt ol{margin:0 0 var(--s4);padding-left:var(--s5);max-width:60ch}.txt li{margin-bottom:var(--s2)}.txt li:has(>b:first-child){margin-bottom:var(--s4)}.txt li>b:first-child{display:block;font-size:var(--t-l);line-height:var(--l-l);margin-bottom:var(--s1,4px)}.txt li:has(>b:first-child)::marker{font-size:var(--t-l);font-weight:700}
 .txt a,.crumb a{text-underline-offset:.2em}
 .tbl{margin:0 0 var(--s5)}
 .tbl table{border-collapse:collapse;width:100%;font-size:var(--t-m);line-height:var(--l-m)}
-.tbl :is(th,td){text-align:left;vertical-align:top;padding:var(--s3) var(--s4) var(--s3) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.tbl :is(th,td){text-align:left;vertical-align:baseline;padding:var(--s3) var(--s4) var(--s3) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.tbl thead th{font-size:var(--t-s);line-height:var(--l-s);font-weight:400;color:color-mix(in srgb,var(--ink) 72%,transparent)}.tbl tbody th{font-size:var(--t-l);line-height:var(--l-l);font-weight:700}
 @media(max-width:600px){.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tbl :is(table,tbody,tr,th,td){display:block}
-.tbl tr{padding:var(--s4) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.tbl :is(th,td){border:0;padding:0 0 var(--s2)}.tbl th::first-letter{text-transform:uppercase}.tbl tbody th{font-size:var(--t-l);line-height:var(--l-l)}.tbl td::before{content:attr(data-l) ": ";font-weight:600}}
+.tbl tr{padding:var(--s4) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.tbl :is(th,td){border:0;padding:0 0 var(--s2)}.tbl th::first-letter{text-transform:uppercase}.tbl td::before{content:attr(data-l);display:block;font-size:var(--t-s);line-height:var(--l-s);color:color-mix(in srgb,var(--ink) 72%,transparent)}}
 .txt .btn{margin-top:var(--s4)}.txt .faq{margin-bottom:var(--s5)}
 </style>"""
 
