@@ -48,10 +48,10 @@ SIDOR = [
 <p class="src">Källa: <a href="https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness">Google re:Work, Understand team effectiveness</a>.</p>"""),
 ("Hur går grupputveckling till hos oss?", """
 <ol>
-<li><b>Samtal, 20 minuter.</b> Ni berättar om gruppen och vad ni vill uppnå. Vi föreslår ett upplägg.</li>
-<li><b>Workshop, från 2 timmar till en heldag.</b> Hos er eller i en lokal ni väljer. Gruppen improviserar i par, smågrupper och helgrupp. Mellan övningarna pratar vi om var samma sak händer på jobbet.</li>
-<li><b>Handlingsplan, samma dag.</b> Gruppen formulerar egna åtaganden. Vi dokumenterar och skickar dem till er.</li>
-<li><b>Uppföljning.</b> Vi mäter direkt efter workshopen och igen efter fyra månader.</li>
+<li><h3>Samtal, 20 minuter</h3><p>Ni berättar om gruppen och vad ni vill uppnå. Vi föreslår ett upplägg.</p></li>
+<li><h3>Workshop, från 2 timmar till en heldag</h3><p>Hos er eller i en lokal ni väljer. Gruppen improviserar i par, smågrupper och helgrupp. Mellan övningarna pratar vi om var samma sak händer på jobbet.</p></li>
+<li><h3>Handlingsplan, samma&nbsp;dag</h3><p>Gruppen formulerar egna åtaganden. Vi dokumenterar och skickar dem till er.</p></li>
+<li><h3>Uppföljning</h3><p>Vi mäter direkt efter workshopen och igen efter fyra månader.</p></li>
 </ol>"""),
 ],
 "faq": [
@@ -73,10 +73,10 @@ SIDOR = [
 "delar": [
 ("Varför improvisation som teambuilding?", """
 <ul>
-<li><b>Alla börjar från noll.</b> Övningarna är nya för alla, så det spelar ingen roll vem som är chef, vältränad eller van att prata inför folk.</li>
-<li><b>Alla är med hela tiden.</b> Man arbetar i par, smågrupper och helgrupp, och byter ofta. Ingen står och tittar på.</li>
-<li><b>Ni tränar på samarbetet.</b> Övningarna går ut på att lyssna, bygga vidare på varandras idéer och ta misstag med ro. Det är samma saker som behövs på nästa möte.</li>
-<li><b>Det är roligt.</b> Skrattet kommer av det som händer mellan er, inte av att någon försöker vara rolig.</li>
+<li><h3>Alla börjar från noll</h3><p>Övningarna är nya för alla, så det spelar ingen roll vem som är chef, vältränad eller van att prata inför folk.</p></li>
+<li><h3>Alla är med hela tiden</h3><p>Man arbetar i par, smågrupper och helgrupp, och byter ofta. Ingen står och tittar på.</p></li>
+<li><h3>Ni tränar på samarbetet</h3><p>Övningarna går ut på att lyssna, bygga vidare på varandras idéer och ta misstag med ro. Det är samma saker som behövs på nästa möte.</p></li>
+<li><h3>Det är roligt</h3><p>Skrattet kommer av det som händer mellan er, inte av att någon försöker vara rolig.</p></li>
 </ul>"""),
 ("Tre övningar i teambuilding att göra själva", """
 <p>Övningarna bygger på improvisation och kommer från våra workshops. De tar runt tio minuter var och kräver inget material. Alla gör samtidigt, så ingen står och tittar på.</p>
@@ -125,17 +125,17 @@ SIDOR = [
 ("Hur tränar man psykologisk trygghet med improvisation?", """
 <p>Att höra om psykologisk trygghet ändrar sällan hur en grupp beter sig på måndag. Gruppen behöver öva, först på sådant som inte spelar någon roll och sedan på det som gör det. Improvisation passar för det:</p>
 <ul>
-<li><b>Misstag blir ofarliga.</b> I övningen <i>Hurra, fel!</i> firar man varje gång det blir fel. Sedan pratar gruppen om hur den tar emot misstag på jobbet.</li>
-<li><b>Alla får plats.</b> I <i>Ett ord i taget</i> säger alla lika mycket och ingen kan styra. Den som brukar vara tyst hörs, och den som brukar ta över får lyssna.</li>
-<li><b>Idéer får ett svar.</b> I <i>Ja, och …</i> bygger man vidare på det den andra säger. Gruppen märker skillnaden mot när varje förslag möts av en invändning.</li>
+<li><h3>Misstag blir ofarliga</h3><p>I övningen <i>Hurra, fel!</i> firar man varje gång det blir fel. Sedan pratar gruppen om hur den tar emot misstag på jobbet.</p></li>
+<li><h3>Alla får plats</h3><p>I <i>Ett ord i taget</i> säger alla lika mycket och ingen kan styra. Den som brukar vara tyst hörs, och den som brukar ta över får lyssna.</p></li>
+<li><h3>Idéer får ett svar</h3><p>I <i>Ja, och …</i> bygger man vidare på det den andra säger. Gruppen märker skillnaden mot när varje förslag möts av en invändning.</p></li>
 </ul>
 <p>Vill ni prova själva finns <a href="/teambuilding/">instruktioner till alla tre övningarna</a>.</p>"""),
 ("Vad gör chefen?", """
 <p>Edmondson beskriver tre uppgifter för den som leder. Alla tre går att öva på när chefen är med och improviserar på samma villkor som gruppen:</p>
 <ol>
-<li><b>Sätt ramarna.</b> Säg rakt ut att ingen vet allt och att misstag kommer att ske.</li>
-<li><b>Bjud in.</b> Ställ öppna frågor, lyssna klart och säg själv ”det vet jag inte”.</li>
-<li><b>Ta emot det som sägs.</b> Tacka den som berättar om ett problem och prata om nästa steg.</li>
+<li><h3>Sätt ramarna</h3><p>Säg rakt ut att ingen vet allt och att misstag kommer att ske.</p></li>
+<li><h3>Bjud in</h3><p>Ställ öppna frågor, lyssna klart och säg själv ”det vet jag inte”.</p></li>
+<li><h3>Ta emot det som sägs</h3><p>Tacka den som berättar om ett problem och prata om nästa steg.</p></li>
 </ol>
 <p class="src">Källa: Edmondson (2018), The Fearless Organization.</p>"""),
 ],

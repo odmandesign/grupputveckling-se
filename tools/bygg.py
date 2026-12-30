@@ -21,6 +21,7 @@ PUBLICERA_SIDOR = True
 URL = "https://grupputveckling.se/"
 ORG = URL + "#organisation"
 FOOT_START, FOOT_END = "<!-- undersidor -->", "<!-- /undersidor -->"
+FORETAG = '<div><p class="ft-h">Företaget</p>'
 
 
 def text(s):
@@ -69,13 +70,14 @@ def index_ld(h):
     ]
 
 
+# Rubrikstorlekar får inte sättas här. De kommer från rubrikstandarden i index.html (:root).
 CSS = """<style>/* Undersidor: läsbar text, samma tokens som startsidan */
-.art{padding-top:var(--s7);padding-bottom:0}.art h1{max-width:16ch;font-size:min(var(--t1),10.4vw,72px);font-size:round(down,min(var(--t1),10.4vw,72px),4px)}.txt h2{font-size:min(var(--t2),9.2vw);font-size:round(down,min(var(--t2),9.2vw),4px)}
+.art{padding-top:var(--s7);padding-bottom:0}.art h1{max-width:16ch}
 .art .ph img{aspect-ratio:4/3}
 .crumb{font-size:var(--t-s);line-height:var(--l-s);margin-bottom:var(--s5)}
 .txt{max-width:46rem}
 .art+.band{padding-top:var(--s8)}.txt section+section{margin-top:var(--s8)}.txt h3{margin-top:var(--s6)}
-.txt ul,.txt ol{margin:0 0 var(--s4);padding-left:var(--s5);max-width:60ch}.txt li{margin-bottom:var(--s2)}.txt li:has(>b:first-child){margin-bottom:var(--s4)}.txt li>b:first-child{display:block;font-size:var(--t-l);line-height:var(--l-l);margin-bottom:var(--s1,4px)}.txt li:has(>b:first-child)::marker{font-size:var(--t-l);font-weight:700}
+.txt ul,.txt ol{margin:0 0 var(--s4);padding-left:var(--s5);max-width:60ch}.txt li{margin-bottom:var(--s2)}.txt li:has(>h3){margin-bottom:var(--s5)}.txt li>:is(h3,p){margin-top:0}.txt li>p{margin-bottom:0}.txt li:has(>h3)::marker{font:700 var(--t3)/var(--l3) Inter,IF,sans-serif}
 .txt a,.crumb a{text-underline-offset:.2em}
 .tbl{margin:0 0 var(--s5)}
 .tbl table{border-collapse:collapse;width:100%;font-size:var(--t-m);line-height:var(--l-m)}
@@ -85,6 +87,9 @@ CSS = """<style>/* Undersidor: läsbar text, samma tokens som startsidan */
 .tbl tr{padding:var(--s4) 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.tbl :is(th,td){border:0;padding:0 0 var(--s2)}.tbl th::first-letter{text-transform:uppercase}.tbl td::before{content:attr(data-l);display:block;font-size:var(--t-s);line-height:var(--l-s);color:color-mix(in srgb,var(--ink) 72%,transparent)}}
 .txt .btn{margin-top:var(--s4)}.txt .faq{margin-bottom:var(--s5)}
 </style>"""
+
+
+assert not re.search(r"\bh[1-3]\b[^{}]*\{[^}]*(font-size|line-height)", CSS), "Rubrikstorlek satt per sida: använd standarden i index.html"
 
 
 def tabell(m):
@@ -98,7 +103,7 @@ def tabell(m):
 
 def footer_col(slug=None):
     links = "".join(f'<a href="/{s["slug"]}/"{" aria-current=\"page\"" if s["slug"] == slug else ""}>{s["namn"]}</a>' for s in SIDOR)
-    return f"{FOOT_START}<div><h3>Läs mer</h3>{links}</div>{FOOT_END}"
+    return f'{FOOT_START}<div><p class="ft-h">Läs mer</p>{links}</div>{FOOT_END}'
 
 
 def subpage(h, s):
@@ -112,7 +117,7 @@ def subpage(h, s):
     gtrack = re.search(r"<script>window\.gtrack=.*?</script>", head)[0]
     header = absol(block(h, '<header class="nav">', "</header>"))
     foot = re.sub(re.escape(FOOT_START) + ".*?" + re.escape(FOOT_END), "", absol(block(h, '<footer class="foot">', "</footer>")), flags=re.S)
-    foot = foot.replace("<div><h3>Företaget</h3>", footer_col(s["slug"]) + "<div><h3>Företaget</h3>", 1)
+    foot = foot.replace(FORETAG, footer_col(s["slug"]) + FORETAG, 1)
     menu = block(h, "const bg=$('.burger')", "{passive:true});")
     word = block(h, "<script>/* Ordbilden i footern", "</script>")
     chev = '<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></span>'
@@ -198,8 +203,8 @@ def main():
     h = p.read_text(encoding="utf-8")
     h = re.sub(re.escape(FOOT_START) + ".*?" + re.escape(FOOT_END), "", h, flags=re.S)
     if PUBLICERA_SIDOR:
-        assert "<div><h3>Företaget</h3>" in h
-        h = h.replace("<div><h3>Företaget</h3>", footer_col() + "<div><h3>Företaget</h3>", 1)
+        assert FORETAG in h
+        h = h.replace(FORETAG, footer_col() + FORETAG, 1)
     h, n = re.subn(r'<script type="application/ld\+json">.*?</script>', lambda _: ld(index_ld(h)), h, count=1, flags=re.S)
     assert n == 1
     p.write_text(h, encoding="utf-8")
