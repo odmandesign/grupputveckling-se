@@ -16,7 +16,7 @@ from sidor import SIDOR, UPPDATERAD  # noqa: E402
 
 # False = undersidorna går att öppna via adressen men är noindex, saknar länkar från
 # startsidan och räknas inte i statistiken. True = publicerade på riktigt.
-PUBLICERA_SIDOR = False
+PUBLICERA_SIDOR = True
 
 URL = "https://grupputveckling.se/"
 ORG = URL + "#organisation"
