@@ -20,6 +20,8 @@ PUBLICERA_SIDOR = True
 
 URL = "https://grupputveckling.se/"
 ORG = URL + "#organisation"
+# Saklig beskrivning av företaget för strukturerad data och llms.txt. Sökbeskrivningen i index.html är säljande och passar inte där.
+OM_OSS = "Workshops i grupputveckling med improvisation som metod. Gruppen lär känna varandra på riktigt, löser problem snabbare och stannar kvar längre. Från 2 timmar till heldag, med uppföljning efter fyra månader."
 FOOT_START, FOOT_END = "<!-- undersidor -->", "<!-- /undersidor -->"
 FORETAG = '<div><p class="ft-h">Företaget</p>'
 
@@ -52,7 +54,7 @@ def index_ld(h):
     assert team and offers and faq, "Hittar inte team, upplägg eller frågor i index.html"
     return [
         {"@type": "Organization", "@id": ORG, "name": "Grupputveckling.se", "legalName": "Artevo AB", "url": URL,
-         "description": desc, "email": "hej@grupputveckling.se", "telephone": "+46729112331",
+         "description": OM_OSS, "email": "hej@grupputveckling.se", "telephone": "+46729112331",
          "logo": URL + "marks/swirl.svg", "image": URL + "og.jpg",
          "identifier": {"@type": "PropertyValue", "name": "Organisationsnummer", "value": "559399-2497"},
          "address": {"@type": "PostalAddress", "addressCountry": "SE"},
