@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from sidor import SIDOR, UPPDATERAD  # noqa: E402
+from sidor import PUBLICERAD, SIDOR, UPPDATERAD  # noqa: E402
 
 # False = undersidorna går att öppna via adressen men är noindex, saknar länkar från
 # startsidan och räknas inte i statistiken. True = publicerade på riktigt.
@@ -45,13 +45,30 @@ def faq_ld(pairs, url):
         {"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a)}} for q, a in pairs]}
 
 
+def workshops(h):
+    """Workshopparna skrivs bara i index.html. Undersidor hämtar dem med [[workshops]]."""
+    return [(n, d, re.findall(r"<li>(.*?)</li>", ul)) for n, d, ul in
+            re.findall(r"<h3>(.*?)</h3><p>(.*?)</p><ul>(.*?)</ul>", block(h, "data-workshops>", "</section>"), re.S)]
+
+
+def workshop_text(d, li):
+    """Kortets text och punkter som löptext."""
+    rad = ", ".join(x[0].lower() + x[1:] for x in li) + "."
+    return f"{d} {rad if d.endswith(':') else rad[0].upper() + rad[1:]}"
+
+
+def workshop_lista(h):
+    return "<ul>" + "".join(f"<li><h3>{n}</h3><p>{workshop_text(d, li)}</p></li>" for n, d, li in workshops(h)) + "</ul>"
+
+
 def index_ld(h):
     desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', h)[1])
     title = text(re.search(r"<title>(.*?)</title>", h)[1])
     team = re.findall(r'<img src="(img/team/[^"]+)"[^>]*>.*?<h3>(.*?)</h3><p>(.*?)</p>', block(h, "data-team>", "</section>"), re.S)
     offers = re.findall(r"<h3>(.*?)</h3><p>(.*?)</p>", block(h, "data-offer>", "</section>"), re.S)
     faq = re.findall(r"<summary>(.*?)<span.*?</summary><div class=\"ans\"><p>(.*?)</p>", block(h, "data-faq>", "</section>"), re.S)
-    assert team and offers and faq, "Hittar inte team, upplägg eller frågor i index.html"
+    shops = workshops(h)
+    assert team and offers and faq and shops, "Hittar inte team, workshops, upplägg eller frågor i index.html"
     return [
         {"@type": "Organization", "@id": ORG, "name": "Grupputveckling.se", "legalName": "Artevo AB", "url": URL,
          "description": OM_OSS, "email": "hej@grupputveckling.se", "telephone": "+46729112331",
@@ -67,7 +84,7 @@ def index_ld(h):
          "isPartOf": {"@id": URL + "#webbplats"}, "about": {"@id": ORG}},
         *[{"@type": "Service", "name": text(n), "description": text(d), "serviceType": "Grupputveckling",
            "provider": {"@id": ORG}, "areaServed": {"@type": "Country", "name": "Sverige"},
-           "audience": {"@type": "BusinessAudience", "name": "Arbetsgrupper i företag och offentlig sektor"}} for n, d in offers],
+           "audience": {"@type": "BusinessAudience", "name": "Arbetsgrupper i företag och offentlig sektor"}} for n, d in [*((n, workshop_text(d, li)) for n, d, li in shops), *offers]],
         faq_ld(faq, URL),
     ]
 
@@ -125,11 +142,12 @@ def subpage(h, s):
     chev = '<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></span>'
     faq = "\n".join(f'<details><summary>{q}{chev}</summary><div class="ans"><p>{a}</p></div></details>' for q, a in s["faq"])
     delar = "\n".join(f"<section>\n<h2>{r}</h2>{t}\n</section>" for r, t in s["delar"])
+    delar = delar.replace("[[workshops]]", workshop_lista(h))
     delar = re.sub(r"<table>.*?</table>", tabell, delar, flags=re.S)
     bild, alt = s["bild"]
     graph = [
         {"@type": "Article", "@id": url + "#artikel", "headline": s["h1"], "description": s["desc"], "inLanguage": "sv-SE",
-         "image": URL + bild, "datePublished": UPPDATERAD, "dateModified": UPPDATERAD, "mainEntityOfPage": url,
+         "image": URL + bild, "datePublished": PUBLICERAD, "dateModified": UPPDATERAD, "mainEntityOfPage": url,
          "author": {"@id": ORG}, "publisher": {"@id": ORG}},
         {"@type": "Organization", "@id": ORG, "name": "Grupputveckling.se", "legalName": "Artevo AB", "url": URL, "logo": URL + "marks/swirl.svg"},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -222,7 +240,7 @@ def main():
 
     g = index_ld(h)
     rows = ["# Grupputveckling.se", "", f'> {g[0]["description"]}', "",
-            "Kontakt: hej@grupputveckling.se, 0729-112 331. Företag: Artevo AB, org.nr 559399-2497.", "", "## Upplägg", ""]
+            "Kontakt: hej@grupputveckling.se, 0729-112 331. Företag: Artevo AB, org.nr 559399-2497.", "", "## Workshops och upplägg", ""]
     rows += [f'- {x["name"]}: {x["description"]}' for x in g if x["@type"] == "Service"]
     rows += ["", "## Sidor", "", f"- [Startsida]({URL}): workshops, team, vanliga frågor och kontakt"]
     rows += [f'- [{s["namn"]}]({URL}{s["slug"]}/): {s["desc"]}' for s in publika]
