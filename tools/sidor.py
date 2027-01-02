@@ -7,17 +7,21 @@ Vinkel: improvisation är metoden, psykologisk trygghet är målet. Varje sida s
 improvisation i rubrik eller ingress, och varje avsnitt ska leda dit. Teorin är Edmondson
 och Google Project Aristotle. Skriv inte allmänt om fasmodeller, ledarutveckling eller
 aktiviteter som vi inte arbetar med.
+
+Teambuilding och grupputveckling är samma sak. Lista dem aldrig som två tjänster.
+/grupputveckling/ beskriver vad vi säljer, /teambuilding/ är övningar att göra själv.
 """
-UPPDATERAD = "2026-12-30"
+PUBLICERAD = "2026-12-30"
+UPPDATERAD = "2027-01-02"
 
 SIDOR = [
 {
 "slug": "grupputveckling",
 "namn": "Grupputveckling",
-"title": "Grupputveckling med improvisation: så går det till | Grupputveckling.se",
-"desc": "Vad grupputveckling är, varför vi använder improvisation som metod och hur en workshop går till, från första samtal till uppföljning efter fyra månader.",
+"title": "Grupputveckling och teambuilding: våra workshops | Grupputveckling.se",
+"desc": "Workshops i grupputveckling och teambuilding med improvisation: innovation, kommunikation eller ett eget tema. Så går det till.",
 "h1": "Grupputveckling med improvisation",
-"lead": "Grupputveckling är ett planerat arbete för att en grupp ska fungera bättre tillsammans. <b>Vi gör det med improvisation.</b> Gruppen tränar på att lyssna, ta initiativ, bygga vidare på varandras idéer och hantera misstag.",
+"lead": "Grupputveckling, eller teambuilding, är ett planerat arbete för att en grupp ska fungera bättre tillsammans. <b>Vi gör det med improvisation.</b> Gruppen tränar på att lyssna, ta initiativ, bygga vidare på varandras idéer och hantera misstag.",
 "bild": ("img/g/varfor-pepp.jpg", "Kollegor i gula tröjor peppar en skrattande kollega"),
 "delar": [
 ("När behöver en arbetsgrupp grupputveckling?", """
@@ -42,6 +46,9 @@ SIDOR = [
 <tr><th scope="row">Gör fel, skratta och fortsätt</th><td>Misstag kommer fram i tid</td></tr>
 </tbody></table></div>
 <p>Ingen scen, ingen publik, ingen behöver vara rolig.</p>"""),
+("Vilka workshops kan ni välja?", """
+<p>Ni kan välja en, kombinera dem eller låta oss anpassa dem efter er grupp.</p>
+[[workshops]]"""),
 ("Vad är målet?", """
 <p><b>Psykologisk trygghet</b>: att alla vågar fråga, säga emot och erkänna misstag. När Google studerade 180 av sina team var det den viktigaste av de fem saker som skilde de bästa teamen från de andra.</p>
 <p>Läs mer om <a href="/psykologisk-trygghet/">psykologisk trygghet och hur ni tränar den</a>.</p>
@@ -58,27 +65,22 @@ SIDOR = [
 ("Hur stor kan gruppen vara?", "Från 3 personer, vanligast upp till 30. Är ni fler delar vi upp er i flera rum eller anpassar formatet."),
 ("Hur lång tid tar det?", "En workshop är från 2 timmar till en heldag. För grupper i förändring, till exempel efter en omorganisation, passar ofta flera tillfällen."),
 ("Ska chefen vara med?", "Ja, gärna, och på samma villkor som alla andra. När chefen också vågar göra fel blir det lättare för resten av gruppen."),
-("Är grupputveckling samma sak som teambuilding?", "De går in i varandra. Vår <a href=\"/teambuilding/\">teambuilding</a> bygger på samma övningar i improvisation. När vi säger grupputveckling menar vi att gruppen också bestämmer vad den ska göra annorlunda, och att vi följer upp det."),
+("Är grupputveckling samma sak som teambuilding?", "Ja. Vi använder orden för samma sak: att gruppen tränar på att fungera bättre tillsammans. Vill ni prova själva finns <a href=\"/teambuilding/\">tre övningar här</a>."),
+("Var håller ni till?", "Vi kommer till er, eller till en lokal ni väljer."),
+("Kan ni vara med på en kick-off eller konferens?", "Ja. En workshop på ett par timmar passar bra som en del av en längre dag."),
 ("Måste man kunna improvisera?", "Nej. Övningarna är prestationslösa och ingen står på scen. Även den som är blyg kan vara med på sina egna villkor."),
 ],
 },
 {
 "slug": "teambuilding",
-"namn": "Teambuilding",
-"title": "Teambuilding med improvisation för arbetsgrupper | Grupputveckling.se",
-"desc": "Teambuilding med improvisation för företag och kommuner. Så går det till, och tre övningar som ni kan göra själva på nästa möte.",
-"h1": "Teambuilding med improvisation",
-"lead": "Vår teambuilding är en workshop där hela gruppen improviserar tillsammans. <b>Ni möts bortom invanda roller och mönster och lär känna varandra på riktigt</b>, och tar med er det till jobbet.",
+"namn": "Teambuildingövningar",
+"title": "Tre teambuildingövningar att göra på jobbet | Grupputveckling.se",
+"desc": "Tre teambuildingövningar med improvisation som ni kan göra själva på nästa möte. Runt tio minuter var, inget material och ingen som står och tittar på.",
+"h1": "Tre övningar i teambuilding",
+"lead": "Gör dem på nästa möte. <b>Ni möts bortom invanda roller och mönster</b> och övar på att lyssna, bygga vidare och ta misstag med ro.",
 "bild": ("img/g/hero-par.jpg", "En glad arbetsgrupp i gula kläder tränger ihop sig framför kameran"),
 "delar": [
-("Varför improvisation som teambuilding?", """
-<ul>
-<li><h3>Alla börjar från noll</h3><p>Övningarna är nya för alla, så det spelar ingen roll vem som är chef, vältränad eller van att prata inför folk.</p></li>
-<li><h3>Alla är med hela tiden</h3><p>Man arbetar i par, smågrupper och helgrupp, och byter ofta. Ingen står och tittar på.</p></li>
-<li><h3>Ni tränar på samarbetet</h3><p>Övningarna går ut på att lyssna, bygga vidare på varandras idéer och ta misstag med ro. Det är samma saker som behövs på nästa möte.</p></li>
-<li><h3>Det är roligt</h3><p>Skrattet kommer av det som händer mellan er, inte av att någon försöker vara rolig.</p></li>
-</ul>"""),
-("Tre övningar i teambuilding att göra själva", """
+("Så gör ni övningarna", """
 <p>Övningarna bygger på improvisation och kommer från våra workshops. De tar runt tio minuter var och kräver inget material. Alla gör samtidigt, så ingen står och tittar på.</p>
 <h3>1. Ja, och …</h3>
 <p><b>8–10 minuter, i par.</b> Planera en påhittad personalfest. I två minuter besvaras varje förslag med ”Ja, men …” och en invändning. I nästa två minuter besvaras varje förslag med ”Ja, och …” och något som bygger vidare. Prata efteråt om vad som hände med energin, och när ni säger ”ja, men” på era möten.</p>
@@ -86,17 +88,20 @@ SIDOR = [
 <p><b>10 minuter, i ring.</b> Hitta på en titel och berätta historien ett ord per person, runt ringen. Ingen kan styra, så alla måste lyssna. Är ni fler än tio delar ni upp er i flera ringar. Prata efteråt om hur det kändes att släppa sin egen plan.</p>
 <h3>3. Hurra, fel!</h3>
 <p><b>8 minuter, i par.</b> Räkna till tre turvis, om och om igen. När någon gör fel sträcker båda upp armarna och säger ”Hurra!”. Efter en minut byter ni ut ettan mot en handklapp, sedan tvåan mot en stampning. Prata efteråt om hur ni tar emot misstag på jobbet.</p>"""),
-("Så går teambuilding till med oss", """
-<p>Vi håller workshops för arbetsgrupper, som kick-off, på en planeringsdag eller när gruppen har kört fast. Vi leder övningarna, och mellan dem pratar gruppen om vad som hände och hur det ser ut på jobbet.</p>
-<p>Workshopen är från 2 timmar till en heldag och byggs för er grupp. Den slutar med att gruppen skriver ner egna åtaganden, och vi mäter effekten direkt efteråt och efter fyra månader. Målet är en grupp med högre <a href="/psykologisk-trygghet/">psykologisk trygghet</a>.</p>
-<p>”Om vi har bra relationer kan vi lösa det mesta.” <br><b>Christina, Skövde kommun</b></p>"""),
+("Varför improvisation som teambuilding?", """
+<ul>
+<li><h3>Alla börjar från noll</h3><p>Övningarna är nya för alla, så det spelar ingen roll vem som är chef, vältränad eller van att prata inför folk.</p></li>
+<li><h3>Alla är med hela tiden</h3><p>Man arbetar i par, smågrupper och helgrupp, och byter ofta. Ingen står och tittar på.</p></li>
+<li><h3>Ni tränar på samarbetet</h3><p>Övningarna går ut på att lyssna, bygga vidare på varandras idéer och ta misstag med ro. Det är samma saker som behövs på nästa möte.</p></li>
+<li><h3>Det är roligt</h3><p>Skrattet kommer av det som händer mellan er, inte av att någon försöker vara rolig.</p></li>
+</ul>"""),
+("Vill ni göra det här med oss?", """
+<p>Vi håller workshops där hela gruppen improviserar tillsammans, från 2 timmar till en heldag. Mellan övningarna pratar vi om hur det ser ut på jobbet. Läs om <a href="/grupputveckling/">våra workshops och hur det går till</a>.</p>"""),
 ],
 "faq": [
 ("Måste man vara rolig eller kunna improvisera?", "Nej. Övningarna är prestationslösa och ingen behöver ha provat förut."),
-("Hur många kan vara med?", "Från 3 personer, vanligast upp till 30. Är ni fler delar vi upp er i flera rum eller anpassar formatet."),
-("Var håller ni till?", "Vi kommer till er, eller till en lokal ni väljer."),
-("Passar det för den som är blyg?", "Ja. Övningarna görs samtidigt i par och smågrupper, och ingen behöver stå framför de andra. Var och en är med på sina egna villkor."),
-("Kan ni vara med på en kick-off eller konferens?", "Ja. En workshop på ett par timmar passar bra som en del av en längre dag."),
+("Passar det för den som är blyg?", "Ja. Alla gör övningarna samtidigt, i par eller i ring, och ingen behöver stå framför de andra. Var och en är med på sina egna villkor."),
+("Är teambuilding samma sak som grupputveckling?", "Ja. Vi använder orden för samma sak: att gruppen tränar på att fungera bättre tillsammans."),
 ],
 },
 {
