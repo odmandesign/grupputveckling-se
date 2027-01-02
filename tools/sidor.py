@@ -19,7 +19,7 @@ SIDOR = [
 "slug": "grupputveckling",
 "namn": "Grupputveckling",
 "title": "Grupputveckling och teambuilding: våra workshops | Grupputveckling.se",
-"desc": "Workshops i grupputveckling och teambuilding med improvisation: innovation i grupp, effektiv kommunikation eller ert eget tema. Så går det till.",
+"desc": "Workshops i grupputveckling och teambuilding med improvisation: innovation, kommunikation eller ett eget tema. Så går det till.",
 "h1": "Grupputveckling med improvisation",
 "lead": "Grupputveckling, eller teambuilding, är ett planerat arbete för att en grupp ska fungera bättre tillsammans. <b>Vi gör det med improvisation.</b> Gruppen tränar på att lyssna, ta initiativ, bygga vidare på varandras idéer och hantera misstag.",
 "bild": ("img/g/varfor-pepp.jpg", "Kollegor i gula tröjor peppar en skrattande kollega"),
