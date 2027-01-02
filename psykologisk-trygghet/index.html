@@ -303,6 +303,10 @@ html[data-q=bubbla] .qs figure{border-radius:28px 28px 28px 4px;margin-bottom:va
 .offer p,.offer ul{font-size:var(--t-m);line-height:var(--l-m)}
 .offer ul{padding-left:1.1em;margin:0 0 var(--s5)}
 .offer ul:last-child{margin-bottom:0}
+/* Handritat märke som ikon på kort: gul platta 96, märket 64 */
+.ico{display:block;width:96px;height:96px;margin-bottom:var(--s5);border-radius:var(--radi);background:var(--apri);position:relative}
+.ico::after{content:"";position:absolute;inset:16px;background:var(--ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ico.eye{--m:url(/marks/eye.svg)}.ico.cloud{--m:url(/marks/cloud.svg)}.ico.flower{--m:url(/marks/flower.svg)}
 .offer .pr{font-weight:800;margin-top:auto;margin-bottom:var(--s4)}
 .offer .btn{align-self:flex-start}
 

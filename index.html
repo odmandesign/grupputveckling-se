@@ -316,6 +316,10 @@ html[data-q=bubbla] .qs figure{border-radius:28px 28px 28px 4px;margin-bottom:va
 .offer p,.offer ul{font-size:var(--t-m);line-height:var(--l-m)}
 .offer ul{padding-left:1.1em;margin:0 0 var(--s5)}
 .offer ul:last-child{margin-bottom:0}
+/* Handritat märke som ikon på kort: gul platta 96, märket 64 */
+.ico{display:block;width:96px;height:96px;margin-bottom:var(--s5);border-radius:var(--radi);background:var(--apri);position:relative}
+.ico::after{content:"";position:absolute;inset:16px;background:var(--ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ico.eye{--m:url(marks/eye.svg)}.ico.cloud{--m:url(marks/cloud.svg)}.ico.flower{--m:url(marks/flower.svg)}
 .offer .pr{font-weight:800;margin-top:auto;margin-bottom:var(--s4)}
 .offer .btn{align-self:flex-start}
 
@@ -655,13 +659,13 @@ html body .mm.open .btn{translate:0 0!important;transition:opacity .12s ease cal
 </div>
 </div></section>
 
-<section class="band" id="workshops"><span class="bgm flower p-tr" aria-hidden="true"></span><div class="in">
+<section class="band" id="workshops"><div class="in">
   <h2>Våra workshops</h2>
   <p class="lead rv">Tre workshops med improvisation som metod. Välj en, kombinera dem eller låt oss anpassa dem efter er grupp.</p>
   <div class="offer" data-workshops>
-<article class="card rv" style="--i:0"><h3>Innovation</h3><p>Gruppen övar på att säga idéer högt innan de är färdiga, och på att bygga vidare på varandras.</p><ul><li>Lyssna aktivt på varandra</li><li>Våga testa och göra fel</li><li>Samarbeta i smågrupper</li></ul></article>
-<article class="card rv" style="--i:1"><h3>Kommunikation</h3><p>Gruppen övar på att ta emot varandras idéer, släppa kontrollen och se det användbara i dem.</p><ul><li>Bejaka varandras förslag</li><li>Utveckla vaga idéer</li><li>Stötta varandra fullt ut</li></ul></article>
-<article class="card rv" style="--i:2"><h3>Eget tema</h3><p>Ni väljer ämne och vi skräddarsyr workshopen efter er grupp. Här är exempel på teman:</p><ul><li>Samarbete och ledarskap</li><li>Roller och ansvar</li><li>Social hållbarhet</li></ul></article>
+<article class="card rv" style="--i:0"><span class="ico eye" aria-hidden="true"></span><h3>Innovation</h3><p>Gruppen övar på att säga idéer högt innan de är färdiga, och på att bygga vidare på varandras.</p><ul><li>Lyssna aktivt på varandra</li><li>Våga testa och göra fel</li><li>Samarbeta i smågrupper</li></ul></article>
+<article class="card rv" style="--i:1"><span class="ico cloud" aria-hidden="true"></span><h3>Kommunikation</h3><p>Gruppen övar på att ta emot varandras idéer, släppa kontrollen och se det användbara i dem.</p><ul><li>Bejaka varandras förslag</li><li>Utveckla vaga idéer</li><li>Stötta varandra fullt ut</li></ul></article>
+<article class="card rv" style="--i:2"><span class="ico flower" aria-hidden="true"></span><h3>Eget tema</h3><p>Ni väljer ämne och vi skräddarsyr workshopen efter er grupp. Här är exempel på teman:</p><ul><li>Samarbete och ledarskap</li><li>Roller och ansvar</li><li>Social hållbarhet</li></ul></article>
 </div>
   <div class="cta"><a class="btn rv" href="#kontakt">Berätta om er grupp</a></div>
 </div></section>
